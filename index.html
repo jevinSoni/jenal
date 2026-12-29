@@ -22,9 +22,48 @@
 html{background:#e9d3b8;overscroll-behavior-y:none}
 body{font:16px/1.6 "Noto Serif Gujarati",Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
 
+
+/* === INTERACTIVE LOTUS & ROYAL KANKOTRI OPENING GATE === */
+.gate{position:fixed;inset:0;z-index:12;display:grid;place-items:center;pointer-events:auto;transition:visibility .9s ease 1.15s}
+.gate.opened{visibility:hidden;pointer-events:none}
+.gate-flap{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(160deg,#fff6e8,#f3dfc1);transition:transform 1.15s cubic-bezier(.65,0,.22,1) .35s,opacity .8s ease .85s;box-shadow:inset 0 0 60px rgba(143,20,80,.08)}
+.gate-flap.left{left:0;border-right:1.5px solid rgba(168,116,42,.55);background-image:radial-gradient(circle at 100% 50%,rgba(232,193,109,.18),transparent 58%),linear-gradient(160deg,#fff8ec,#f0d8b6)}
+.gate-flap.right{right:0;border-left:1.5px solid rgba(168,116,42,.55);background-image:radial-gradient(circle at 0% 50%,rgba(232,193,109,.18),transparent 58%),linear-gradient(200deg,#fff8ec,#f0d8b6)}
+.gate.opened .gate-flap.left{transform:translateX(-104%);opacity:0}
+.gate.opened .gate-flap.right{transform:translateX(104%);opacity:0}
+
+.gate-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .5s ease .65s,transform .8s cubic-bezier(.22,1,.36,1) .45s}
+.gate.opened .gate-center{opacity:0;transform:scale(1.12);pointer-events:none}
+
+.lotus-wrap{position:relative;width:190px;height:190px;display:grid;place-items:center}
+.lotus-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 24px rgba(143,20,80,.2))}
+.lotus-petal{transform-origin:100px 100px;transition:transform 1.05s cubic-bezier(.22,1,.36,1),opacity .85s ease .25s}
+.gate.opened .lotus-petal.p1{transform:rotate(0deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p2{transform:rotate(45deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p3{transform:rotate(90deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p4{transform:rotate(135deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p5{transform:rotate(180deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p6{transform:rotate(225deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p7{transform:rotate(270deg) translateY(-48px) scale(1.22);opacity:0}
+.gate.opened .lotus-petal.p8{transform:rotate(315deg) translateY(-48px) scale(1.22);opacity:0}
+.lotus-core{position:absolute;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff0cf,#e8b95c 65%,#a8742a);
+  box-shadow:0 8px 24px rgba(75,18,48,.28),inset 0 0 0 2px rgba(255,246,230,.65);
+  font:400 32px/1 "Imperial Script",cursive;color:var(--rani);
+  transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s ease .2s}
+.gate.opened .lotus-core{transform:scale(1.3);opacity:0}
+
+.gate-shloka{font:600 18px/1.4 "Noto Serif Gujarati",serif;color:var(--gold);letter-spacing:.02em}
+.gate-names{font:700 32px/1.2 "Rasa","Noto Serif Gujarati",serif;color:var(--rani)}
+.gate-btn{margin-top:4px;padding:11px 28px;border:1px solid rgba(168,116,42,.5);border-radius:99px;
+  background:linear-gradient(135deg,var(--rani),#6e0f3d);color:#fff6e6;
+  font:600 15.5px/1.2 "Noto Serif Gujarati",serif;cursor:pointer;
+  box-shadow:0 8px 22px rgba(143,20,80,.26)}
+.gate-btn:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
+
 /* Top hairline gold progress bar */
 .progress{position:fixed;top:0;left:50%;width:var(--w);height:3px;transform:translateX(-50%);z-index:8;background:rgba(168,116,42,.15);pointer-events:none}
-.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--rani));box-shadow:0 0 10px rgba(232,193,109,.7);transition:transform .18s linear}
+.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--rani));box-shadow:0 0 10px rgba(232,193,109,.7);}
 
 /* Side step dots during the film */
 .dots{position:fixed;right:max(10px,calc(50vw - var(--w)/2 + 10px));top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:8px;padding:8px 5px;border-radius:99px;background:rgba(255,246,230,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(168,116,42,.22);transition:opacity .45s ease,transform .45s ease}
@@ -33,11 +72,12 @@ body{font:16px/1.6 "Noto Serif Gujarati",Marcellus,"Tiro Devanagari Hindi",Georg
 .dots button.on{height:20px;background:linear-gradient(180deg,var(--gold),var(--rani));box-shadow:0 0 8px rgba(143,20,80,.35)}
 
 .stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.22)}
-.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0);will-change:transform}
 .stage canvas{pointer-events:none}
 
 .card{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7svh) 26px 0;text-align:center;visibility:hidden;will-change:transform,opacity}
 .card::before{content:"";position:absolute;inset:-6% -20% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,230,.9),rgba(255,246,230,.58) 55%,transparent)}
+.card.ganesh-card::before{inset:-4% 8% 35%;background:radial-gradient(closest-side,rgba(255,246,230,.85),transparent 85%)}
 .card.night{color:var(--cream)}.card.night::before{background:radial-gradient(closest-side,rgba(44,20,38,.66),transparent)}
 
 .names{font-family:"Rasa","Noto Serif Gujarati","Imperial Script",serif;font-weight:700;font-size:clamp(42px,calc(var(--t)*.15),78px);line-height:1.12;color:var(--rani);padding:.06em .1em;text-shadow:0 2px 14px rgba(168,116,42,.18)}
@@ -53,19 +93,69 @@ body{font:16px/1.6 "Noto Serif Gujarati",Marcellus,"Tiro Devanagari Hindi",Georg
 .bless p{max-width:300px;margin-inline:auto}.bless .gap{margin-top:8px}.gap{margin-top:12px}
 .two .fn{font-size:clamp(32px,calc(var(--t)*.1),50px)}
 
-/* Royal animated Swipe-Up Cue */
-.hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 11svh);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
-.chevrons{display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 2px 6px rgba(75,18,48,.35))}
-.chevrons svg{width:22px;height:13px;margin-top:-4px;opacity:0;animation:chevronUp 1.8s infinite cubic-bezier(.37,0,.63,1)}
-.chevrons svg:nth-child(1){animation-delay:.32s}
-.chevrons svg:nth-child(2){animation-delay:.16s}
+
+/* Subtle translucent arrow-only mode (after the first hint!) */
+.hint.arrow-only .hint-pill{display:none!important}
+.hint.show.arrow-only{opacity:.62!important}
+.hint.arrow-only:hover,.hint.arrow-only:active{opacity:.95!important}
+
+/* Variant 1: Triple Zari Chevrons (no heavy solid circle!) */
+.hint-v1 .hint-badge{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:4px}
+.hint-v1 .chevrons svg{width:34px;height:18px;margin-top:-7px}
+
+/* Variant 2: Delicate Lotus-Stem Arrow */
+.hint-v2 .hint-badge{background:rgba(255,246,230,.24);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(232,193,109,.55);box-shadow:0 4px 16px rgba(40,6,22,.18);width:54px;height:54px}
+.hint-v2 .v2-stem{animation:gentleRise 2.1s ease-in-out infinite}
+
+/* Variant 3: Frosted Glass Ring + Single Fine Gold Arrow */
+.hint-v3 .hint-badge{background:rgba(255,246,230,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid rgba(255,224,158,.75);box-shadow:0 0 18px rgba(232,193,109,.28);width:52px;height:52px}
+.hint-v3 .v3-arr{animation:gentleRise 1.9s ease-in-out infinite}
+
+/* Variant 4: Whisper-Light Minimal Single Arc */
+.hint-v4 .hint-badge{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:6px;filter:drop-shadow(0 2px 8px rgba(40,6,22,.45))}
+
+/* Variants 5-10: Variations of Arrow 1 (cascading upward chevrons) */
+.hint-v5 .hint-badge,.hint-v6 .hint-badge,.hint-v7 .hint-badge,.hint-v8 .hint-badge,.hint-v9 .hint-badge,.hint-v10 .hint-badge{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:4px}
+.hint-v5 .chevrons svg{width:42px;height:18px;margin-top:-6px}
+.hint-v6 .chevrons svg{width:32px;height:16px;margin-top:-6px;filter:drop-shadow(0 1px 4px rgba(40,6,22,.4))}
+.hint-v7 .chevrons svg{width:36px;height:18px;margin-top:-7px;filter:drop-shadow(0 0 6px rgba(143,20,80,.48))}
+.hint-v8 .chevrons svg{width:38px;height:16px;margin-top:-6px;filter:drop-shadow(0 1px 5px rgba(40,6,22,.35))}
+.hint-v9 .v9-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;filter:drop-shadow(0 2px 6px rgba(40,6,22,.4))}
+.hint-v9 .v9-dot{width:4px;height:4px;border-radius:50%;background:#ffd894;animation:chevronUp 1.65s infinite ease-in-out}
+.hint-v9 .v9-dot:nth-child(2){animation-delay:.18s}
+.hint-v9 .v9-dot:nth-child(3){animation-delay:.36s}
+.hint-v10 .chevrons svg{width:28px;height:20px;margin-top:-9px;filter:drop-shadow(0 1px 4px rgba(40,6,22,.38))}
+.hint-v4 .v4-arc{animation:gentleRise 2s ease-in-out infinite}
+
+@keyframes gentleRise{
+  0%,100%{transform:translateY(3px);opacity:.55}
+  50%{transform:translateY(-5px);opacity:1}
+}
+
+/* Temporary Arrow Style Preview Switcher (top-left) */
+.arrow-picker{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(8px,calc(50vw - var(--w)/2 + 8px));max-width:calc(var(--w) - 16px);overflow-x:auto;scrollbar-width:none;z-index:11;display:flex;align-items:center;gap:4px;padding:5px 7px;border-radius:99px;background:rgba(44,20,38,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(232,193,109,.45);color:#fff6e6;font:600 11px/1 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.22)}.arrow-picker::-webkit-scrollbar{display:none}.arrow-picker button{flex:0 0 24px}
+.arrow-picker span{padding:0 5px 0 3px;color:#ffd894;letter-spacing:.02em}
+.arrow-picker button{width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,246,230,.15);color:#fff6e6;font:700 11.5px/1 system-ui,sans-serif;cursor:pointer;transition:all .2s}
+.arrow-picker button.on{background:#e8c16d;color:#4b1230}
+
+/* Royal animated Swipe-Up Cue (bigger, highlighted, and re-appears when idle on every scene!) */
+.hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 9svh);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),visibility .55s}
+.hint.show{opacity:1;visibility:visible;transform:translateY(0)}
+.hint-badge{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,rgba(255,248,232,.97),rgba(244,221,179,.94));
+  border:2px solid var(--gold);
+  box-shadow:0 8px 26px rgba(75,18,48,.32),0 0 0 5px rgba(232,193,109,.28)}
+.chevrons{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:0}
+.chevrons svg{width:30px;height:16px;margin-top:-6px;opacity:.25;animation:chevronUp 1.65s infinite cubic-bezier(.37,0,.63,1)}
+.chevrons svg:first-child{margin-top:0;animation-delay:.3s}
+.chevrons svg:nth-child(2){animation-delay:.15s}
 .chevrons svg:nth-child(3){animation-delay:0s}
 @keyframes chevronUp{
-  0%{opacity:0;transform:translateY(8px) scale(.9)}
-  45%{opacity:1;transform:translateY(0) scale(1)}
-  100%{opacity:0;transform:translateY(-9px) scale(1.04)}
+  0%{opacity:.2;transform:translateY(5px)}
+  45%{opacity:1;transform:translateY(-1px)}
+  100%{opacity:.2;transform:translateY(-6px)}
 }
-.hint-pill{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:99px;background:rgba(255,246,230,.94);color:var(--rani);border:1px solid rgba(168,116,42,.48);box-shadow:0 8px 28px rgba(75,18,48,.22),0 0 0 0 rgba(232,193,109,.55);font-weight:600;font-size:15.5px;overflow:hidden;animation:pillGlow 2.4s infinite ease-in-out}
+.hint-pill{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:99px;background:rgba(255,246,230,.96);color:var(--rani);border:1.5px solid var(--gold);box-shadow:0 8px 26px rgba(75,18,48,.28),0 0 18px rgba(232,193,109,.35);font-weight:700;font-size:15.5px;overflow:hidden}
 .hint-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(232,193,109,.38) 50%,transparent 75%);transform:translateX(-120%);animation:shimmer 3s infinite ease-in-out}
 @keyframes shimmer{0%,45%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes pillGlow{
@@ -79,7 +169,7 @@ body{font:16px/1.6 "Noto Serif Gujarati",Marcellus,"Tiro Devanagari Hindi",Georg
 .load-crest{position:relative;display:grid;place-items:center;width:186px;height:186px}
 .load-ring{position:absolute;inset:0;width:100%;height:100%;animation:slowSpin 22s linear infinite;opacity:.75}
 @keyframes slowSpin{to{transform:rotate(360deg)}}
-.load b{position:relative;font:400 68px/1 "Imperial Script",cursive;color:var(--rani);text-shadow:0 2px 14px rgba(168,116,42,.22);animation:softBeat 2.6s ease-in-out infinite}
+.load b{position:relative;font:400 68px/1 "Imperial Script",cursive;color:var(--rani);text-shadow:0 2px 14px rgba(168,116,42,.22);/* steady royal monogram */}
 @keyframes softBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .load u{display:block;width:150px;height:2px;background:#e7d2b4;border-radius:99px;overflow:hidden;text-decoration:none}
 .load s{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--rani));transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
@@ -99,7 +189,7 @@ h2{font:700 clamp(32px,calc(var(--w)*.095),46px)/1.2 "Rasa","Noto Serif Gujarati
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .count div{padding:12px 4px;border:1px solid rgba(168,116,42,.24);border-radius:14px;background:linear-gradient(180deg,#fffaf1,#f9ebd4)}
 .count b{display:block;font-weight:700;font-size:clamp(30px,calc(var(--w)*.09),46px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--rani)}
-.count span{font-size:13px;color:var(--gold)}
+.count span{display:block;font-size:13px;color:var(--gold)}
 
 .list{text-align:left;display:grid;gap:16px}
 .list li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:12px;border-radius:14px;background:#fffaf1;border:1px solid rgba(168,116,42,.2);box-shadow:0 6px 20px rgba(75,18,48,.05)}
@@ -115,12 +205,18 @@ ul{padding:0}
 .kankotri-block::after,.venue-card::after{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 4px 0}
 .kankotri-block h3{font:700 18px/1.35 "Noto Serif Gujarati",serif;color:var(--rani);margin-bottom:8px}
 .kankotri-block p{font-size:14.5px;line-height:1.7;color:var(--wine)}
+.couple-grid{display:grid;gap:0;margin-top:4px}
+.couple-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(168,116,42,.28)}
+.couple-row:last-child{border-bottom:0;padding-bottom:2px}
+.couple-row span{font-size:12.8px;line-height:1.5;color:var(--wine);text-wrap:balance}
+.couple-row span:first-child{text-align:right;padding-right:8px;border-right:1px solid rgba(168,116,42,.25)}
+.couple-row span:last-child{text-align:left;padding-left:2px}
 .venue-card .v-tag{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:6px}
 .patrika{font-size:15px;line-height:1.85;color:var(--wine);text-align:center;text-wrap:balance;padding:18px 14px;border-radius:16px;background:linear-gradient(180deg,#fffdf8,#fff6e8);border:1px solid rgba(168,116,42,.28);box-shadow:0 8px 24px rgba(75,18,48,.05)}
 
 /* Scroll-reveal utility for Kankotri sheet */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
+.reveal{opacity:0;transform:perspective(700px) rotateX(14deg) translateY(20px);transform-origin:50% 0;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:perspective(700px) rotateX(0deg) translateY(0)}
 
 .photos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding-inline:22px;scrollbar-width:none}
 .photos img{flex:0 0 74%;aspect-ratio:3/4.3;object-fit:cover;border-radius:999px 999px 14px 14px;scroll-snap-align:center}
@@ -139,8 +235,96 @@ input,select{width:100%;min-height:52px;padding:10px 16px;font:inherit;color:inh
 form .btn{margin:6px 0 0}
 
 .end{background:radial-gradient(circle at 50% 0%,#a61c5f,var(--rani) 60%,#5c0d33);color:#ffe9cf;padding:60px 24px calc(env(safe-area-inset-bottom) + 78px)}
-.end .names,.end .and{color:#ffd894}
+.end .names,.end .and{color:#ffe29f}
+.end .names.shimmer-name{
+  background:linear-gradient(110deg,#ffe09e 18%,#fff9ea 48%,#ffd166 56%,#ffe09e 82%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(40,6,22,.45))
+}
+.end .and{text-shadow:0 1px 6px rgba(40,6,22,.35)}
 .end p{text-wrap:balance}
+
+
+/* === LIVING GUJARATI ROYAL AMBIENCE === */
+.stage video{transform:translateZ(0);transform-origin:50% 45%}
+@keyframes kenBreath{
+  0%,100%{transform:scale(1.01) translate3d(0,0,0)}
+  50%{transform:scale(1.045) translate3d(0,-0.6%,0)}
+}
+
+/* Top swaying festive marigold toran overlay */
+.live-toran{position:absolute;top:0;left:0;right:0;height:44px;z-index:3;pointer-events:none;overflow:visible;opacity:.92}
+.live-toran .sway{transform-origin:50% 0;/* calm swaying removed for steady look */}
+.live-toran .sway2{transform-origin:50% 0;/* calm swaying removed for steady look */}
+@keyframes breezeSway{
+  0%,100%{transform:rotate(-1.2deg)}
+  50%{transform:rotate(1.4deg)}
+}
+
+/* Warm pulsing candlelight glow at bottom corners (intensifies in night scenes!) */
+.diya-glow{position:absolute;bottom:-30px;width:160px;height:160px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(255,196,76,.48),rgba(233,138,21,.22) 45%,transparent 72%);
+  filter:blur(8px);opacity:0;transition:opacity 1.2s ease}
+.diya-glow.left{left:-38px}
+.diya-glow.right{right:-38px;animation-delay:-1.1s}
+.stage.is-night .diya-glow{opacity:.85}
+@keyframes candleFlicker{
+  0%,100%{transform:scale(1);filter:blur(8px)}
+  35%{transform:scale(1.12);filter:blur(10px)}
+  68%{transform:scale(.94);filter:blur(7px)}
+}
+
+/* Gentle living shimmer on hero names */
+.names.shimmer-name{
+  background:linear-gradient(110deg,var(--rani) 25%,#d83c7e 45%,var(--gold-bright) 52%,#d83c7e 59%,var(--rani) 75%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldFlow 5.5s ease-in-out infinite
+}
+.night .names.shimmer-name{
+  background:linear-gradient(110deg,#ffd894 20%,#fff7df 48%,#ffbe55 56%,#ffd894 80%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@keyframes goldFlow{
+  0%{background-position:120% 0}
+  50%{background-position:-20% 0}
+  100%{background-position:-120% 0}
+}
+
+/* Card subtle ornamental underline & gentle alive hover-float */
+.card-orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 0;color:var(--gold);font-size:12px;opacity:.9}
+.card-orn::before,.card-orn::after{content:"";width:32px;height:1px;background:currentColor;opacity:.75}
+.night .card-orn{color:#ffd894}
+
+/* Swaying marigold torans between Kankotri sections */
+.paper .toran{transform-origin:50% 0}
+@keyframes toranBreeze{
+  0%,100%{transform:scaleY(1) translateY(0)}
+  50%{transform:scaleY(1.06) translateY(1.5px)}
+}
+
+/* Live pulsing seconds card in countdown */
+.count div:last-child{border-color:rgba(143,20,80,.42);animation:secPulse 1s ease-in-out infinite}
+#c-seconds{display:block;margin-inline:auto;will-change:transform}
+#c-seconds.pop{animation:secPop .48s cubic-bezier(.22,1.4,.36,1)}
+@keyframes secPop{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.32);color:#c2186a}
+  100%{transform:scale(1)}
+}
+@keyframes secPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(168,116,42,0)}
+  50%{transform:scale(1.035);box-shadow:0 6px 18px rgba(168,116,42,.18)}
+}
+
+/* Subtle interactive sparkle burst layer across the whole viewport */
+#fx-burst{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10}
+
+@media(prefers-reduced-motion:reduce){
+  .stage video,.live-toran .sway,.live-toran .sway2,.diya-glow,.names.shimmer-name,.paper .toran,.count div:last-child{animation:none!important}
+}
 
 @media(prefers-reduced-motion:reduce){
   .chevrons svg,.hint-pill,.hint-pill::after,.load-ring,.load b,.btn::after{animation:none!important}
@@ -164,9 +348,77 @@ form .btn{margin:6px 0 0}
   </div>
   <u><s id="bar"></s></u>
 </div>
+
+<div class="gate" id="gate" role="dialog" aria-label="Open wedding invitation">
+  <div class="gate-flap left"></div>
+  <div class="gate-flap right"></div>
+  <div class="gate-center" id="gate-open" role="button" tabindex="0">
+    <p class="gate-shloka">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    <div class="lotus-wrap">
+      <svg class="lotus-svg" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="petG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f7b2ca"/>
+            <stop offset="55%" stop-color="#b92766"/>
+            <stop offset="100%" stop-color="#7c1044"/>
+          </linearGradient>
+          <linearGradient id="petG2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff2d4"/>
+            <stop offset="58%" stop-color="#e7b65b"/>
+            <stop offset="100%" stop-color="#a8742a"/>
+          </linearGradient>
+        </defs>
+        <g class="lotus-petal p1"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG)" stroke="#fff0d9" stroke-width=".9"/></g>
+        <g class="lotus-petal p2"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG2)" stroke="#fff0d9" stroke-width=".8" transform="rotate(45 100 100)"/></g>
+        <g class="lotus-petal p3"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG)" stroke="#fff0d9" stroke-width=".9" transform="rotate(90 100 100)"/></g>
+        <g class="lotus-petal p4"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG2)" stroke="#fff0d9" stroke-width=".8" transform="rotate(135 100 100)"/></g>
+        <g class="lotus-petal p5"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG)" stroke="#fff0d9" stroke-width=".9" transform="rotate(180 100 100)"/></g>
+        <g class="lotus-petal p6"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG2)" stroke="#fff0d9" stroke-width=".8" transform="rotate(225 100 100)"/></g>
+        <g class="lotus-petal p7"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG)" stroke="#fff0d9" stroke-width=".9" transform="rotate(270 100 100)"/></g>
+        <g class="lotus-petal p8"><path d="M100 100 C82 72 82 32 100 14 C118 32 118 72 100 100 Z" fill="url(#petG2)" stroke="#fff0d9" stroke-width=".8" transform="rotate(315 100 100)"/></g>
+      </svg>
+      <div class="lotus-core">Jenal</div>
+    </div>
+    <p class="gate-names">ચિ. જેવીન અને ચિ. સોનલ</p>
+    <button class="gate-btn" type="button">આમંત્રણ ખોલો</button>
+  </div>
+</div>
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<div class="arrow-picker" id="arrow-picker" aria-label="Choose swipe arrow style">
+  <span>Arrow</span>
+  <button type="button" data-v="1" class="on">1</button>
+  <button type="button" data-v="2">2</button>
+  <button type="button" data-v="3">3</button>
+  <button type="button" data-v="4">4</button>
+  <button type="button" data-v="5">5</button>
+  <button type="button" data-v="6">6</button>
+  <button type="button" data-v="7">7</button>
+  <button type="button" data-v="8">8</button>
+  <button type="button" data-v="9">9</button>
+  <button type="button" data-v="10">10</button>
+</div>
 <nav class="dots" id="dots" aria-label="Scene navigation"></nav>
-<div class="stage" id="stage"><video id="film" muted playsinline preload="auto" aria-hidden="true"></video><canvas id="petals" aria-hidden="true"></canvas></div>
+<div class="stage" id="stage">
+  <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="diya-glow left" aria-hidden="true"></div>
+  <div class="diya-glow right" aria-hidden="true"></div>
+  <svg class="live-toran" viewBox="0 0 390 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path d="M-4 3 Q48 24 98 3 Q146 24 195 3 Q244 24 292 3 Q342 24 394 3" fill="none" stroke="#c88a2e" stroke-width="1.2" opacity=".55"/>
+    <g class="sway">
+      <circle cx="24" cy="11" r="4.5" fill="#ee9a2c"/><circle cx="48" cy="14" r="5" fill="#f4b73f"/><circle cx="72" cy="11" r="4.5" fill="#d43a7c"/>
+      <path d="M98 4q7 12 0 26q-7-14 0-26" fill="#5d7f43"/><circle cx="98" cy="30" r="3" fill="#e8c16d"/>
+      <circle cx="122" cy="11" r="4.5" fill="#f4b73f"/><circle cx="146" cy="14" r="5" fill="#ee9a2c"/><circle cx="170" cy="11" r="4.5" fill="#d43a7c"/>
+    </g>
+    <g class="sway2">
+      <path d="M195 4q8 14 0 30q-8-16 0-30" fill="#5d7f43"/><circle cx="195" cy="34" r="3.4" fill="#ffd894"/>
+      <circle cx="220" cy="11" r="4.5" fill="#d43a7c"/><circle cx="244" cy="14" r="5" fill="#f4b73f"/><circle cx="268" cy="11" r="4.5" fill="#ee9a2c"/>
+      <path d="M292 4q7 12 0 26q-7-14 0-26" fill="#5d7f43"/><circle cx="292" cy="30" r="3" fill="#e8c16d"/>
+      <circle cx="318" cy="11" r="4.5" fill="#ee9a2c"/><circle cx="342" cy="14" r="5" fill="#f4b73f"/><circle cx="366" cy="11" r="4.5" fill="#d43a7c"/>
+    </g>
+  </svg>
+</div>
+<canvas id="fx-burst" aria-hidden="true"></canvas>
 <div id="track"></div>
 <main class="sheet" id="sheet"></main>
 
@@ -176,11 +428,11 @@ form .btn{margin:6px 0 0}
 /* ============ EDIT ONLY THIS BLOCK. Empty "" or [] = that part disappears. ============ */
 const DATA = {
   video: "https://res.cloudinary.com/fsvloqli/video/upload/fl_original/v1798231831/haveli.mp4", // online already, keep this address
-  first:  { name: "ચિ. જેવીન", family: "BCA-MCA • અ.સૌ. હેમાલીબેન તથા શ્રી ઘનશ્યામભાઈ (રાજુભાઈ) ધોળકિયા ના સુપુત્ર" },
+  first:  { name: "ચિ. જેવીન", family: "BCA-MCA • અ.સૌ. હેમાલીબેન તથા શ્રી રાજુભાઈ ધોળકિયા ના સુપુત્ર" },
   second: { name: "ચિ. સોનલ", family: "BCA-MCA • અ.સૌ. ઉષાબેન તથા શ્રી કમલેશભાઈ વડનગરા ની સુપુત્રી" },
   shloka: "॥ શ્રી ગણેશાય નમઃ ॥",
   blessings: [
-    "ગૌ.વા. પાનાચંદ છગનલાલ ધોળકિયા",
+    "ગૌ.વા. પાનાચંદ છગનલાલભાઈ ધોળકિયા",
     "ગૌ.વા. મંજુલાબેન પાનાચંદ ધોળકિયા"
   ],
   invite: "શ્રીનાથજી બાવાની અસીમ કૃપાથી તથા સર્વે વડીલોના આર્શિવાદથી અમ આંગણે માંગલ્યોત્સવની શુભ ઘડી આવી છે.",
@@ -214,7 +466,7 @@ const DATA = {
     { name: "જાન પ્રસ્થાન",  date: "2027-02-28", time: "", place: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ, યુનિટ-2, આનંદનગર, રાજકોટ", dress: "", scene: "after" },
     { name: "હસ્ત મેળાપ",    date: "2027-02-28", time: "", place: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ, યુનિટ-2, આનંદનગર, રાજકોટ", dress: "", scene: "after" }
   ],
-  story: "સ્નેહીશ્રી,\nઅત્યંત હર્ષ ઉમંગ સહ જણાવવાનું કે શ્રીનાથજી બાવાની અસીમ કૃપાથી તથા સર્વે વડીલોના આર્શિવાદથી અમ આંગણે માંગલ્યોત્સવની શુભ ઘડી આવી છે. રાજકોટ નિવાસી ગૌ.વા. પાનાચંદ છગનલાલ ધોળકિયા તથા ગૌ.વા. મંજુલાબેન પાનાચંદ ધોળકિયા ના સુપૌત્ર અને અ.સૌ. હેમાલીબેન તથા શ્રી ઘનશ્યામભાઈ (રાજુભાઈ) ધોળકિયા ના સુપુત્ર ચિ. જેવીન (BCA-MCA) ના શુભ લગ્ન રાજકોટ નિવાસી ગૌ.વા. તુલસીદાસ વડનગરા તથા ગૌ.વા. લાભુબેન તુલસીદાસ વડનગરા ની સુપૌત્રી અને અ.સૌ. ઉષાબેન તથા શ્રી કમલેશભાઈ વડનગરા ની સુપુત્રી ચિ. સોનલ (BCA-MCA) સાથે તા. 28/2/2027, રવિવાર ના શુભ દિવસે નિરધારેલ છે. તો આ નવયુગલ દંપતિને આર્શિવાદ અને અમારા આનંદમાં સહભાગી બનવા અમે આપને ભાવભર્યું નિમંત્રણ પાઠવીએ છીએ.",
+  story: "સ્નેહીશ્રી,\nઅત્યંત હર્ષ ઉમંગ સહ જણાવવાનું કે શ્રીનાથજી બાવાની અસીમ કૃપાથી તથા સર્વે વડીલોના આર્શિવાદથી અમ આંગણે માંગલ્યોત્સવની શુભ ઘડી આવી છે. રાજકોટ નિવાસી ગૌ.વા. પાનાચંદ છગનલાલભાઈ ધોળકિયા તથા ગૌ.વા. મંજુલાબેન પાનાચંદ ધોળકિયા ના સુપૌત્ર અને અ.સૌ. હેમાલીબેન તથા શ્રી રાજુભાઈ ધોળકિયા ના સુપુત્ર ચિ. જેવીન (BCA-MCA) ના શુભ લગ્ન રાજકોટ નિવાસી ગૌ.વા. તુલસીદાસ વડનગરા તથા ગૌ.વા. લાભુબેન તુલસીદાસ વડનગરા ની સુપૌત્રી અને અ.સૌ. ઉષાબેન તથા શ્રી કમલેશભાઈ વડનગરા ની સુપુત્રી ચિ. સોનલ (BCA-MCA) સાથે તા. 28/2/2027, રવિવાર ના શુભ દિવસે નિરધારેલ છે. તો આ નવયુગલ દંપતિને આર્શિવાદ અને અમારા આનંદમાં સહભાગી બનવા અમે આપને ભાવભર્યું નિમંત્રણ પાઠવીએ છીએ.",
   photos: [],
   notes: [],
   rsvp: { whatsapp: "", by: "" },
@@ -224,25 +476,25 @@ const DATA = {
     {
       title: "◆ દિવ્ય આશિષ ◆",
       lines: [
-        "ગૌ.વા. પાનાચંદભાઈ છગનભાઈ ધોળકિયા",
-        "ગં.સ્વ. મંજુલાબેન પાનાચંદભાઈ ધોળકિયા"
+        "ગૌ.વા. પાનાચંદભાઈ છગનલાલભાઈ ધોળકિયા",
+        "ગૌ.વા. મંજુલાબેન પાનાચંદભાઈ ધોળકિયા"
       ]
     },
     {
       title: "◆ નિમંત્રક ◆",
       lines: [
         "અ.સૌ. હેમાલીબેન રાજુભાઈ ધોળકિયા",
-        "શ્રી ઘનશ્યામભાઈ (રાજુભાઈ) પાનાચંદભાઈ ધોળકિયા",
-        "શ્રી જેવીનભાઈ ઘનશ્યામભાઈ ધોળકિયા",
-        "ચિ. યસ્વી ઘનશ્યામભાઈ ધોળકિયા"
+        "શ્રી રાજુભાઈ પાનાચંદભાઈ ધોળકિયા",
+        "શ્રી જેવીનભાઈ રાજુભાઈ ધોળકિયા",
+        "ચિ. યસ્વી રાજુભાઈ ધોળકિયા"
       ]
     },
     {
       title: "◆ લી. સ્નેહાધીન ◆",
-      lines: [
-        "અ.સૌ. ધર્મિષ્ઠાબેન કમલેશભાઈ ધોળકિયા",
-        "અ.સૌ. સંગીતાબેન મયુરભાઈ ધોળકિયા",
-        "અ.સૌ. કિરણબેન કૌશીકભાઈ ધોળકિયા"
+      couples: [
+        ["શ્રી કમલેશભાઈ પાનાચંદભાઈ ધોળકિયા", "અ.સૌ. ધર્મિષ્ઠાબેન કમલેશભાઈ ધોળકિયા"],
+        ["શ્રી મયુરભાઈ પાનાચંદભાઈ ધોળકિયા", "અ.સૌ. સંગીતાબેન મયુરભાઈ ધોળકિયા"],
+        ["શ્રી કૌશીકભાઈ પાનાચંદભાઈ ધોળકિયા", "અ.સૌ. કિરણબેન કૌશીકભાઈ ધોળકિયા"]
       ]
     },
     {
@@ -251,7 +503,7 @@ const DATA = {
         "અ.સૌ. ભારતીબેન હસમુખરાય રાજપરા",
         "અ.સૌ. અનીલાબેન રાજેશકુમાર ઝીંઝુવાડીયા",
         "અ.સૌ. પુજાબેન જયભાઈ ધોળકિયા",
-        "શ્રી સિદ્ધાર્થ કમલેશભાઈ ધોળકિયા",
+        "શ્રી સિદ્ધાર્થભાઈ કમલેશભાઈ ધોળકિયા",
         "શ્રી શ્યામ કૌશીકભાઈ ધોળકિયા"
       ]
     },
@@ -259,8 +511,7 @@ const DATA = {
       title: "◆ રૂડા મામેરા શોભાવશે ◆",
       lines: [
         "અ.સૌ. રમીલાબેન મહેશભાઈ માંડલિયા",
-        "અ.સૌ. વર્ષાબેન ચંદ્રકાંતભાઈ માંડલિયા",
-        "ઈશ્વરલાલભાઈ માંડલિયા (પરિવાર)"
+        "અ.સૌ. વર્ષાબેન ચંદ્રકાંતભાઈ માંડલિયા"
       ]
     },
     {
@@ -276,7 +527,7 @@ const DATA = {
   words: {
     and: "ના શુભ લગ્ન", blessings: "◆ દિવ્ય આશિષ ◆", open: "દ્વાર ખોલવા ઉપર સ્વાઈપ કરો", countdown: "શુભ મુહૂર્તને બાકી",
     days: "દિવસ", hours: "કલાક", minutes: "મિનિટ", seconds: "સેકન્ડ", functions: "મંગલમય અવસરો", dress: "પહેરવેશ",
-    story: "“લગ્નોત્સવ”", photos: "યાદગાર પળો", venue: "લગ્ન સ્થળ", directions: "નકશો જુઓ", calendar: "કેલેન્ડરમાં ઉમેરો",
+    story: "“લગ્નોત્સવ”", photos: "યાદગાર પળો", venue: "લગ્ન સ્થળ", directions: "Get Directions", calendar: "કેલેન્ડરમાં ઉમેરો",
     notes: "ખાસ નોંધ", rsvp: "આપ પધારશો ને?", rsvpBy: "કૃપા કરીને આ તારીખ સુધી જણાવો",
     yourName: "આપનું નામ", answer: "આપનો જવાબ", guests: "કેટલા સભ્યો", yes: "હા, અમે જરૂર આવીશું", no: "ક્ષમા કરશો, આવી શકીશું નહીં",
     send: "WhatsApp પર મોકલો", locale: "gu-IN", familyTitle: "નિમંત્રક તથા પરિવાર"
@@ -295,42 +546,84 @@ const A = DATA.first, B = DATA.second, both = `${A.name} ${W.and} ${B.name}`;
 const order = f => (f.date || "9999") + (f.time || "");
 DATA.functions.sort((a, b) => order(a).localeCompare(order(b)));
 const nameCls = Math.max(A.name.length, B.name.length) > 9 ? "names long" : "names";
-const names = `<div class="${nameCls} write">${esc(A.name)}</div><span class="and">${esc(W.and)}</span><div class="${nameCls} write">${esc(B.name)}</div>`;
+const names = `<div class="${nameCls} shimmer-name write">${esc(A.name)}</div><span class="and">${esc(W.and)}</span><div class="${nameCls} shimmer-name write">${esc(B.name)}</div>`;
 document.title = `${A.name} અને ${B.name}, લગ્ન કંકોત્રી`;
 $("mono").textContent = "Jenal";
 
 /* 1. cards: every scene of the film has a resting place [from, to] in seconds */
 const sceneOf = f => f.scene || (/reception|after ?party|vidaa?i|griha/i.test(f.name) ? "after"
   : /haldi|meh[ea]?n?di|pu?o?ja|poojan|tilak|chaak|mayra|bhaat|mandap|ganesh/i.test(f.name) || (f.time && f.time < "17:00") ? "day" : "night");
-const fnHtml = (f, n) => `<div class="fn write">${esc(f.name)}</div>` + p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", ")) + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
+const fnHtml = (f, n) => `<div class="fn write">${esc(f.name)}</div><div class="card-orn" aria-hidden="true">❖</div>` + p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", ")) + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
 const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n = l.length > 4 ? 2 : 1, out = [];
   for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
 const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
-const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
+const afterFns = DATA.functions.filter(f => sceneOf(f) === "after");
+const wedding = afterFns.length
+  ? afterFns.map((f, idx) => `${idx ? `<div class="card-orn" aria-hidden="true" style="margin:12px auto">❖</div>` : ""}<div class="fn write">${esc(f.name)}</div>` + p("small", [clock(f.time), f.dress && `${W.dress}: ${f.dress}`].filter(Boolean).join(" • "))).join("")
+    + `<div class="gap"></div>` + p("big", longDay(DATA.date)) + p("small", DATA.venue.name)
+  : `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.venue.name);
 const SCENES = [
-  { at: [0, .25],       cards: [""] },
-  { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
-  { at: [6.9, 7.2],    cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
-  { at: [10.17, 10.75], cards: D.list, two: D.two },
-  { at: [13.96, 15.3],  cards: N.list, two: N.two, night: 1 },
-  { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
+  { at: [0, 0],         cards: [""] },
+  { at: [3.65, 3.65],   cards: [p("hi", DATA.shloka) + ""], ganesh: 1 },
+  { at: [7.05, 7.05],   cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
+  { at: [10.45, 10.45], cards: D.list, two: D.two },
+  { at: [14.6, 14.6],   cards: N.list, two: N.two, night: 1 },
+  { at: [17.55, 17.55], cards: [wedding], night: 1 }
 ];
 
 const stage = $("stage"), film = { t: 0 }, HOLD = 78, PACE = 46;
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 const tl = gsap.timeline({ defaults: { ease: "none" } });
-let y = 0, last = 0; const rawStops = [0];
+let y = 0, last = 0; const rawStops = [0], stopTimes = [0], stopSub = [0];
 
-const chevSvg = `<svg viewBox="0 0 24 14" fill="none" stroke="#8f1450" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L12 3L21 11"/></svg>`;
+const chevSvg = `<svg viewBox="0 0 30 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13L15 3L26 13" stroke="#a8742a" stroke-width="4.2"/><path d="M4 13L15 3L26 13" stroke="#fff6e6" stroke-width="2.1"/></svg>`;
+const ARROW_SVGS = {
+  1: `<div class="chevrons">${chevSvg}${chevSvg}${chevSvg}</div>`,
+  2: `<svg class="v2-stem" width="28" height="32" viewBox="0 0 28 32" fill="none" stroke="#ffd894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 27V7"/><path d="M6 15L14 6L22 15"/><circle cx="14" cy="27" r="2.2" fill="#ffd894" stroke="none"/></svg>`,
+  3: `<svg class="v3-arr" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff6e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16L13 8L21 16"/></svg>`,
+  4: `<svg class="v4-arc" width="44" height="22" viewBox="0 0 44 22" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17Q22 2 39 17" stroke="#ffd894" stroke-width="3"/><path d="M5 17Q22 2 39 17" stroke="#fff9eb" stroke-width="1.3"/></svg>`,
+  // 5: Wide double royal gold chevrons (Arrow 1 style, wider & bolder)
+  5: `<div class="chevrons">${`<svg viewBox="0 0 42 18" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14L21 3L38 14" stroke="#a8742a" stroke-width="4.4"/><path d="M4 14L21 3L38 14" stroke="#fff2d0" stroke-width="2"/></svg>`.repeat(2)}</div>`,
+  // 6: Fine diamond-tipped triple ivory chevrons (filigree look)
+  6: `<div class="chevrons">${`<svg viewBox="0 0 32 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L16 3L27 13" stroke="#fff6e6" stroke-width="1.7"/><polygon points="16,0.8 18.2,3 16,5.2 13.8,3" fill="#ffd894"/></svg>`.repeat(3)}</div>`,
+  // 7: Rani-and-gold triple chevrons (matches the lotus & card theme!)
+  7: `<div class="chevrons">${`<svg viewBox="0 0 36 18" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14L18 3L32 14" stroke="#8f1450" stroke-width="4.8"/><path d="M4 14L18 3L32 14" stroke="#ffd894" stroke-width="2.1"/></svg>`.repeat(3)}</div>`,
+  // 8: Rounded curved lotus-arch triple chevrons
+  8: `<div class="chevrons">${`<svg viewBox="0 0 38 16" fill="none" stroke-linecap="round"><path d="M4 13Q19 0 34 13" stroke="#a8742a" stroke-width="3.6"/><path d="M4 13Q19 0 34 13" stroke="#fff6e6" stroke-width="1.6"/></svg>`.repeat(3)}</div>`,
+  // 9: Single gold chevron + rising pearl dots trail
+  9: `<div class="v9-wrap"><svg class="v4-arc" width="32" height="16" viewBox="0 0 32 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13L16 3L28 13" stroke="#a8742a" stroke-width="3.8"/><path d="M4 13L16 3L28 13" stroke="#fff6e6" stroke-width="1.9"/></svg><span class="v9-dot"></span><span class="v9-dot"></span><span class="v9-dot"></span></div>`,
+  // 10: Slender tall minimalist triple gold arrows
+  10: `<div class="chevrons">${`<svg viewBox="0 0 28 20" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16L14 4L22 16" stroke="#ffd894" stroke-width="2"/></svg>`.repeat(3)}</div>`
+};
+let arrowVariant = 1;
+const hintTextNext = "આગળ વધવા ઉપર સ્વાઈપ કરો";
+let seenNextHintText = false;
 stage.insertAdjacentHTML("beforeend",
-  `<div class="hint" id="hint" role="button" tabindex="0" aria-label="${esc(W.open)}">
-    <div class="chevrons">${chevSvg}${chevSvg}${chevSvg}</div>
-    <span class="hint-pill">${esc(W.open)}</span>
+  `<div class="hint hint-v1" id="hint" role="button" tabindex="0" aria-label="${esc(W.open)}">
+    <div class="hint-badge" id="hint-badge">${ARROW_SVGS[1]}</div>
+    <span class="hint-pill" id="hint-label">${esc(W.open)}</span>
   </div>`
 );
-tl.to("#hint", { autoAlpha: 0, y: -18, duration: 12 }, 2);
+const setArrowVariant = v => {
+  arrowVariant = v;
+  const h = $("hint"), badge = $("hint-badge");
+  if (!h || !badge) return;
+  h.classList.remove("hint-v1","hint-v2","hint-v3","hint-v4","hint-v5","hint-v6","hint-v7","hint-v8","hint-v9","hint-v10");
+  h.classList.add("hint-v" + v);
+  badge.innerHTML = ARROW_SVGS[v];
+  document.querySelectorAll("#arrow-picker button").forEach(b => b.classList.toggle("on", +b.dataset.v === v));
+  // Show the hint right away so the user can compare the selected style live
+  const gateOpenNow = !$("gate") || $("gate").classList.contains("opened");
+  if (gateOpenNow && scrollY < Math.round(y * vh()) - 14) {
+    h.classList.toggle("arrow-only", currentIdx >= 1 && seenNextHintText);
+    h.classList.add("show");
+  }
+};
+document.querySelectorAll("#arrow-picker button").forEach(b => {
+  b.onclick = e => { e.stopPropagation(); setArrowVariant(+b.dataset.v); };
+});
 
 SCENES.forEach((s, i) => {
   const go = (s.at[0] - last) * PACE;
@@ -340,8 +633,8 @@ SCENES.forEach((s, i) => {
   if (s.cards.length) { tl.to(film, { t: s.at[1], duration: hold }, y); last = s.at[1]; }
   if (i) s.cards.forEach((html, k) => {
     const el = document.createElement("div"), at = y + k * HOLD, end = i === SCENES.length - 1 && k === s.cards.length - 1;
-    rawStops.push(at + 30);
-    el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : ""); el.innerHTML = html; stage.append(el);
+    rawStops.push(at + 30); stopTimes.push(s.at[0]); stopSub.push(k);
+    el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : "") + (s.ganesh ? " ganesh-card" : ""); el.innerHTML = html; stage.append(el);
     tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
     const kids = [...el.children];
     tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
@@ -353,10 +646,10 @@ SCENES.forEach((s, i) => {
 
 const vh = () => stage.offsetHeight / 100;
 const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
-ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .25 });
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: true });
 
 /* Precision Single-Step Scene Controller (NEVER skips multiple sections at once!) */
-const getStops = () => [...rawStops.map(s => Math.round(s * vh())), Math.round(y * vh())];
+const getStops = () => [...rawStops.map(s => Math.round(s * vh())), Math.round((y + 82) * vh())];
 let currentIdx = 0, isStepping = false, animId = 0, lockUntil = 0;
 
 const dotsEl = $("dots");
@@ -382,34 +675,74 @@ function syncUI() {
       const d = Math.abs(sy - stops[i]);
       if (d < dist) { dist = d; best = i; }
     }
-    currentIdx = Math.min(best, rawStops.length - 1);
+    currentIdx = best;
   }
-  dotButtons.forEach((b, i) => b.classList.toggle("on", i === currentIdx));
+  dotButtons.forEach((b, i) => b.classList.toggle("on", i === Math.min(currentIdx, rawStops.length - 1)));
+  scheduleIdleHint();
 }
+let idleTimer = 0;
+const hideIdleHint = () => {
+  clearTimeout(idleTimer);
+  const h = $("hint");
+  if (h) h.classList.remove("show");
+};
+const scheduleIdleHint = () => {
+  clearTimeout(idleTimer);
+  const h = $("hint"), lbl = $("hint-label");
+  if (!h || !lbl) return;
+  const gateOpenNow = !$("gate") || $("gate").classList.contains("opened");
+  const insideFilm = scrollY < Math.round(y * vh()) - 14;
+  if (!gateOpenNow || !insideFilm || isStepping) {
+    h.classList.remove("show");
+    return;
+  }
+  if (currentIdx === 0) {
+    h.classList.remove("arrow-only");
+    lbl.textContent = W.open;
+    h.setAttribute("aria-label", W.open);
+    h.classList.add("show");
+    return;
+  }
+  lbl.textContent = hintTextNext;
+  h.setAttribute("aria-label", hintTextNext);
+  idleTimer = setTimeout(() => {
+    const stillInFilm = scrollY < Math.round(y * vh()) - 14;
+    if (stillInFilm && !isStepping) {
+      if (!seenNextHintText) {
+        h.classList.remove("arrow-only");
+        seenNextHintText = true;
+      } else {
+        h.classList.add("arrow-only");
+      }
+      h.classList.add("show");
+    }
+  }, 3000);
+};
 addEventListener("scroll", syncUI, { passive: true });
 
 function smoothScrollTo(target, duration) {
   cancelAnimationFrame(animId);
   const start = scrollY, change = target - start;
-  const dur = duration ?? Math.round(Math.min(2200, Math.max(1350, Math.abs(change) * 1.15)));
+  const dur = duration ?? Math.round(Math.min(1850, Math.max(950, Math.abs(change) * 0.95)));
   if (Math.abs(change) < 2 || calm) {
-    scrollTo(0, target);
+    scrollTo({ top: target, behavior: "instant" });
     isStepping = false;
-    lockUntil = performance.now() + 180;
+    lockUntil = performance.now() + 60;
     syncUI();
     return;
   }
   isStepping = true;
   const t0 = performance.now();
-  const ease = t => .5 - .5 * Math.cos(Math.PI * t); // velvet easeInOutSine
+  const ease = t => .5 - .5 * Math.cos(Math.PI * t); // true cinematic easeInOutSine
   const tick = now => {
     const p = Math.min(1, (now - t0) / dur);
-    scrollTo(0, start + change * ease(p));
+    scrollTo({ top: start + change * ease(p), behavior: "instant" });
+    if (p > 0.88) isStepping = false; // allow immediate next swipe near landing
     if (p < 1) animId = requestAnimationFrame(tick);
     else {
-      scrollTo(0, target);
+      scrollTo({ top: target, behavior: "instant" });
       isStepping = false;
-      lockUntil = performance.now() + 180;
+      lockUntil = performance.now() + 80;
       syncUI();
     }
   };
@@ -419,9 +752,20 @@ function smoothScrollTo(target, duration) {
 function jumpTo(idx) {
   const stops = getStops();
   const clamped = Math.max(0, Math.min(stops.length - 1, idx));
-  currentIdx = Math.min(clamped, rawStops.length - 1);
-  dotButtons.forEach((b, i) => b.classList.toggle("on", i === currentIdx));
-  smoothScrollTo(stops[clamped]);
+  const prevTime = stopTimes[Math.min(currentIdx, stopTimes.length - 1)] ?? film.t;
+  const nextTime = stopTimes[Math.min(clamped, stopTimes.length - 1)] ?? film.t;
+  const filmDelta = Math.abs(nextTime - prevTime);
+  // True ~1x cinematic speed for background camera moves; calm 1.05s crossfade inside the same hall!
+  const isSheetExit = clamped === stops.length - 1;
+  const dur = isSheetExit
+    ? 1100
+    : filmDelta > 0.5
+      ? Math.round(Math.min(3900, Math.max(2400, filmDelta * 920)))
+      : 1050;
+  currentIdx = clamped;
+  dotButtons.forEach((b, i) => b.classList.toggle("on", i === Math.min(currentIdx, rawStops.length - 1)));
+  hideIdleHint();
+  smoothScrollTo(stops[clamped], dur);
 }
 
 function stepScene(dir) {
@@ -433,7 +777,7 @@ function stepScene(dir) {
   jumpTo(target);
 }
 
-const inFilm = () => scrollY < Math.round(y * vh()) - 14;
+const inFilm = () => (!document.getElementById("gate") || document.getElementById("gate").classList.contains("opened")) && scrollY < Math.round(y * vh()) - 14;
 const hintEl = $("hint");
 hintEl.onclick = () => stepScene(1);
 hintEl.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stepScene(1); } };
@@ -443,7 +787,7 @@ let wheelAccum = 0, wheelTimer = 0;
 addEventListener("wheel", e => {
   if (!inFilm()) {
     // Allow stepping cleanly back into the last film card when scrolling up at top of sheet
-    if (scrollY <= Math.round(y * vh()) + 8 && e.deltaY < -18) {
+    if (scrollY <= Math.round((y + 84) * vh()) && e.deltaY < -18) {
       e.preventDefault();
       stepScene(-1);
     }
@@ -512,24 +856,206 @@ addEventListener("touchend", wake, { once: true });
 
 /* 3. petals by day, golden sparks by night */
 const cv = $("petals"), g = cv.getContext("2d"); let cw, ch, vy = 0, sy = scrollY;
+let camScale = 1, camY = 0; // silky 60fps GPU lerp for same-hall forward push-in
 const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
-const bits = Array.from({ length: calm ? 0 : 20 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
+const bits = Array.from({ length: calm ? 0 : 28 }, (_, i) => ({
+  x: Math.random(), y: Math.random(), s: 4.5 + Math.random() * 8, a: Math.random() * 7,
+  w: .45 + Math.random() * .9, dust: i % 3 === 0,
+  c: ["#d43a7c", "#f08fae", "#ee9a2c", "#f4b73f"][i % 4]
+}));
+const bokeh = Array.from({ length: calm ? 0 : 8 }, () => ({
+  x: Math.random(), y: .25 + Math.random() * .7, r: 16 + Math.random() * 28,
+  a: Math.random() * 6.28, w: .2 + Math.random() * .35
+}));
+// Graceful occasional living moments (no vibrating/shaking!):
+// 1. Slow glowing floating sky lanterns (night scenes)
+const lanterns = Array.from({ length: calm ? 0 : 3 }, (_, i) => ({
+  x: .15 + i * .34, y: 1.05 + i * .35, spd: .00045 + i * .00008, sway: i * 2.1, s: 10 + i * 2
+}));
+// 2. Single delicate wandering golden butterfly (day) / glowing firefly (night)
+const guide = { t: Math.random() * 10 };
+// 3. Occasional gentle breeze sweep of marigold/rose petals across the still hall
+let breezeTimer = 240, breezeBits = [];
 function frame() {
   requestAnimationFrame(frame); if (document.hidden) return;
-  now = calm ? film.t : now + (film.t - now) * .16;
-  if (ready && !v.seeking && Math.abs(v.currentTime - now) > .02) v.currentTime = now;
+  now = calm ? film.t : now + (film.t - now) * .20;
+  if (ready && !v.seeking && Math.abs(v.currentTime - now) > .04) v.currentTime = now;
+  // Continuous 60fps GPU forward push-in lerp when advancing between cards inside the same hall
+  const subIdx = stopSub[Math.min(currentIdx, stopSub.length - 1)] || 0;
+  const targetScale = calm ? 1 : 1 + Math.min(subIdx, 2) * 0.048;
+  const targetY = calm ? 0 : -Math.min(subIdx, 2) * 1.1;
+  camScale += (targetScale - camScale) * .045;
+  camY += (targetY - camY) * .045;
+  v.style.transform = `translate3d(0, ${camY.toFixed(3)}%, 0) scale(${camScale.toFixed(4)})`;
   vy += ((scrollY - sy) * .02 - vy) * .1; sy = scrollY; g.clearRect(0, 0, cw, ch);
   const dark = now > 12.6;
-  for (const b of bits) {
-    b.a += .012 * b.w; b.y += (dark ? -.0007 : .0011) * b.w - vy * .012; b.x += Math.sin(b.a) * .0009;
-    if (b.y > 1.05) b.y = -.05; if (b.y < -.05) b.y = 1.05;
-    g.save(); g.translate(b.x * cw, b.y * ch);
-    if (dark) { g.globalAlpha = .35 + .4 * Math.sin(b.a * 3); g.fillStyle = "#ffcf7a"; g.beginPath(); g.arc(0, 0, b.s * .2, 0, 7); g.fill(); }
-    else { g.rotate(b.a); g.scale(1, .45 + .4 * Math.sin(b.a * 1.7)); g.globalAlpha = .85; g.fillStyle = b.c; g.beginPath(); g.moveTo(0, -b.s); g.quadraticCurveTo(b.s, -b.s * .4, 0, b.s); g.quadraticCurveTo(-b.s, -b.s * .4, 0, -b.s); g.fill(); }
+  stage.classList.toggle("is-night", dark);
+  // Soft breathing golden lantern orbs (night) or warm sunlight orbs (day)
+  for (const o of bokeh) {
+    o.a += .008 * o.w;
+    o.y -= .00025 * o.w;
+    if (o.y < .05) o.y = 1.05;
+    g.save();
+    g.globalAlpha = (dark ? .14 : .08) + .06 * Math.sin(o.a * 2);
+    g.fillStyle = dark ? "#ffcf7a" : "#ffe6a6";
+    g.beginPath(); g.arc(o.x * cw + Math.sin(o.a) * 14, o.y * ch, o.r, 0, 7); g.fill();
     g.restore();
+  }
+  for (const b of bits) {
+    b.a += .014 * b.w; b.y += (dark ? -.00085 : b.dust ? -.0003 : .0012) * b.w - vy * .012;
+    b.x += Math.sin(b.a) * (b.dust ? .0005 : .0011);
+    if (b.y > 1.06) b.y = -.05; if (b.y < -.06) b.y = 1.05;
+    g.save(); g.translate(b.x * cw, b.y * ch);
+    if (dark || b.dust) {
+      g.globalAlpha = (dark ? .45 : .32) + .42 * Math.sin(b.a * 3.2);
+      g.fillStyle = dark ? "#ffd98a" : "#fff1c2";
+      g.beginPath(); g.arc(0, 0, b.s * (dark ? .26 : .19), 0, 7); g.fill();
+    } else {
+      g.rotate(b.a); g.scale(1, .42 + .42 * Math.sin(b.a * 1.9)); g.globalAlpha = .88; g.fillStyle = b.c;
+      g.beginPath(); g.moveTo(0, -b.s); g.quadraticCurveTo(b.s, -b.s * .4, 0, b.s); g.quadraticCurveTo(-b.s, -b.s * .4, 0, -b.s); g.fill();
+    }
+    g.restore();
+  }
+
+  if (!calm) {
+    // Occasional gentle sky lanterns floating peacefully upward on night scenes
+    if (dark) {
+      for (const ln of lanterns) {
+        ln.sway += .008;
+        ln.y -= ln.spd;
+        if (ln.y < -.12) { ln.y = 1.12; ln.x = .12 + Math.random() * .76; }
+        const lx = (ln.x + Math.sin(ln.sway) * .035) * cw, ly = ln.y * ch;
+        g.save();
+        // soft warm halo
+        const grd = g.createRadialGradient(lx, ly, 1, lx, ly, ln.s * 2.4);
+        grd.addColorStop(0, "rgba(255,216,130,.42)");
+        grd.addColorStop(.5, "rgba(233,138,21,.12)");
+        grd.addColorStop(1, "rgba(233,138,21,0)");
+        g.fillStyle = grd;
+        g.beginPath(); g.arc(lx, ly, ln.s * 2.4, 0, 7); g.fill();
+        // delicate paper lantern body
+        g.globalAlpha = .72;
+        g.fillStyle = "#ffcf70";
+        g.beginPath(); g.roundRect(lx - ln.s * .45, ly - ln.s * .6, ln.s * .9, ln.s * 1.15, 4); g.fill();
+        g.fillStyle = "#fff6d6";
+        g.beginPath(); g.arc(lx, ly + ln.s * .28, ln.s * .22, 0, 7); g.fill();
+        g.restore();
+      }
+    }
+
+    // One serene wandering butterfly (day) or glowing firefly (night)
+    guide.t += .0085;
+    const gx = (.5 + Math.sin(guide.t * .7) * .36) * cw;
+    const gy = (.62 + Math.sin(guide.t * 1.4) * .12) * ch;
+    g.save(); g.translate(gx, gy);
+    if (dark) {
+      const pulse = .5 + .45 * Math.sin(guide.t * 6);
+      const fg = g.createRadialGradient(0, 0, 0.5, 0, 0, 14);
+      fg.addColorStop(0, `rgba(255,245,196,${pulse})`);
+      fg.addColorStop(1, "rgba(255,204,102,0)");
+      g.fillStyle = fg; g.beginPath(); g.arc(0, 0, 14, 0, 7); g.fill();
+    } else {
+      const flap = .35 + .65 * Math.abs(Math.sin(guide.t * 9));
+      g.rotate(Math.cos(guide.t * .7) * .35);
+      g.globalAlpha = .75;
+      g.fillStyle = "#e8a838";
+      g.beginPath(); g.ellipse(-4.5 * flap, -2, 5.5 * flap, 3.5, -.35, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(4.5 * flap, -2, 5.5 * flap, 3.5, .35, 0, 7); g.fill();
+      g.fillStyle = "#f27fa4";
+      g.beginPath(); g.ellipse(-3 * flap, 2.5, 3.5 * flap, 2.4, .4, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(3 * flap, 2.5, 3.5 * flap, 2.4, -.4, 0, 7); g.fill();
+    }
+    g.restore();
+
+    // Every ~5.5s, a graceful diagonal breeze of marigold & rose petals sweeps softly across
+    breezeTimer--;
+    if (breezeTimer <= 0) {
+      breezeTimer = 330 + (Math.random() * 140 | 0);
+      for (let i = 0; i < 9; i++) {
+        breezeBits.push({
+          x: -0.08 - Math.random() * .25,
+          y: .22 + Math.random() * .58,
+          vx: .0045 + Math.random() * .0035,
+          vy: (Math.random() - .5) * .0016 + (dark ? -.0008 : .0009),
+          s: 4 + Math.random() * 5,
+          a: Math.random() * 6,
+          c: dark ? "#ffd98a" : ["#ee9a2c", "#f4b73f", "#d43a7c", "#f08fae"][i % 4],
+          life: 1
+        });
+      }
+    }
+    if (breezeBits.length) {
+      breezeBits = breezeBits.filter(p => p.x < 1.15 && p.life > 0);
+      for (const p of breezeBits) {
+        p.x += p.vx; p.y += p.vy + Math.sin(p.a) * .0008; p.a += .05;
+        if (p.x > .85) p.life -= .02;
+        g.save(); g.translate(p.x * cw, p.y * ch); g.rotate(p.a); g.globalAlpha = Math.max(0, p.life * (dark ? .65 : .85));
+        g.fillStyle = p.c;
+        if (dark) { g.beginPath(); g.arc(0, 0, p.s * .32, 0, 7); g.fill(); }
+        else { g.beginPath(); g.ellipse(0, 0, p.s, p.s * .48, 0, 0, 7); g.fill(); }
+        g.restore();
+      }
+    }
   }
 }
 frame();
+
+/* Interactive Magic: tap/click anywhere for a celebratory burst of golden sparkles & rose petals! */
+const fxCv = $("fx-burst"), fx = fxCv.getContext("2d"); let fxBits = [];
+const fitFx = () => { const d = Math.min(devicePixelRatio || 1, 2); fxCv.width = innerWidth * d; fxCv.height = innerHeight * d; fx.setTransform(d, 0, 0, d, 0, 0); };
+fitFx(); addEventListener("resize", fitFx);
+function burst(x, y, count = 14) {
+  if (calm) return;
+  const cols = ["#ffd894", "#f4b73f", "#ee9a2c", "#d43a7c", "#f08fae"];
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2, spd = 1.4 + Math.random() * 4.2;
+    fxBits.push({
+      x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.4,
+      life: 1, decay: .018 + Math.random() * .018, s: 3.5 + Math.random() * 5.5,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .2,
+      spark: i % 2 === 0, c: cols[Math.random() * cols.length | 0]
+    });
+  }
+}
+function fxLoop() {
+  requestAnimationFrame(fxLoop);
+  if (!fxBits.length) return;
+  fx.clearRect(0, 0, innerWidth, innerHeight);
+  fxBits = fxBits.filter(p => p.life > 0);
+  for (const p of fxBits) {
+    p.x += p.vx; p.y += p.vy; p.vy += .09; p.r += p.vr; p.life -= p.decay;
+    fx.save(); fx.translate(p.x, p.y); fx.rotate(p.r); fx.globalAlpha = Math.max(0, p.life);
+    fx.fillStyle = p.c;
+    if (p.spark) {
+      fx.beginPath(); fx.moveTo(0, -p.s); fx.lineTo(p.s * .35, -p.s * .35); fx.lineTo(p.s, 0);
+      fx.lineTo(p.s * .35, p.s * .35); fx.lineTo(0, p.s); fx.lineTo(-p.s * .35, p.s * .35);
+      fx.lineTo(-p.s, 0); fx.lineTo(-p.s * .35, -p.s * .35); fx.closePath(); fx.fill();
+    } else {
+      fx.beginPath(); fx.ellipse(0, 0, p.s, p.s * .52, 0, 0, 7); fx.fill();
+    }
+    fx.restore();
+  }
+}
+fxLoop();
+const gateEl = $("gate"), gateOpen = $("gate-open");
+if (gateEl && gateOpen) {
+  const openGate = () => {
+    if (gateEl.classList.contains("opened")) return;
+    gateEl.classList.add("opened");
+    wake?.(); // unlocks video playback smoothly on iPhone on this exact user tap!
+    burst(innerWidth / 2, innerHeight / 2, 34);
+    setTimeout(() => burst(innerWidth * .38, innerHeight * .46, 16), 220);
+    setTimeout(() => burst(innerWidth * .62, innerHeight * .46, 16), 340);
+    setTimeout(() => scheduleIdleHint(), 950);
+  };
+  gateOpen.onclick = openGate;
+  gateOpen.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGate(); } };
+}
+addEventListener("pointerdown", e => {
+  if (gateEl && !gateEl.classList.contains("opened")) return;
+  const n = e.target.closest?.(".btn, .hint, .dots button") ? 22 : 10;
+  burst(e.clientX, e.clientY, n);
+});
 
 /* 4. everything after the film */
 const toran = `<svg class="toran" viewBox="0 0 390 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: 53 }, (_, i) => { const u = i % 13 / 13, x = i * 7.5, yy = 6 + Math.sin(u * Math.PI) * 24; return `<circle cx="${x}" cy="${yy}" r="5" fill="${i % 3 ? "#ee9a2c" : "#f4b73f"}"/>` + (i % 13 ? "" : `<path d="M${x} 8q9 13 0 30q-9-17 0-30" fill="#5d7f43"/>`); }).join("")}</svg>`;
@@ -540,14 +1066,17 @@ const list = all.length ? `<ul class="list">${all.map(f => `<li class="reveal">$
 const when = DATA.date ? new Date(`${DATA.date}T${DATA.time || "12:00"}:00${DATA.utcOffset}`) : null, V = DATA.venue;
 const map = V.maps || (V.name || V.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([V.name, V.address].filter(Boolean).join(", ")) : "");
 const venuesHtml = (DATA.extraVenues && DATA.extraVenues.length)
-  ? DATA.extraVenues.map(v => `<div class="venue-card reveal">${p("v-tag", v.label)}${p("big", v.name)}${p("small", v.address)}${v.maps ? `<a class="btn" href="${esc(v.maps)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : ""}</div>`).join("")
-  : (map ? p("big", V.name) + p("", V.address) + `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : "");
+  ? DATA.extraVenues.map(v => `<div class="venue-card reveal">${p("v-tag", v.label)}${p("big", v.name)}${p("small", v.address)}${v.maps ? `<a class="btn" href="${esc(v.maps)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:7px;flex-shrink:0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(W.directions)}</a>` : ""}</div>`).join("")
+  : (map ? p("big", V.name) + p("", V.address) + `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:7px;flex-shrink:0" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(W.directions)}</a>` : "");
 const count = when && when > Date.now() ? `<div class="count reveal">${["days", "hours", "minutes", "seconds"].map(k => `<div><b id="c-${k}">0</b><span>${esc(W[k])}</span></div>`).join("")}</div>` : "";
 const phone = String(DATA.rsvp.whatsapp || "").replace(/\D/g, "").replace(/^0+/, "").replace(/^(\d{10})$/, "91$1");
 const form = phone ? `<form id="rsvp" class="reveal"><label>${esc(W.yourName)}<input id="r-name" autocomplete="name" required></label><label>${esc(W.guests)}<select id="r-n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join("")}</select></label><label>${esc(W.answer)}<select id="r-a"><option>${esc(W.yes)}</option><option>${esc(W.no)}</option></select></label><button class="btn">${esc(W.send)}</button></form>` : "";
-const kankotriHtml = (DATA.kankotri || []).filter(k => k.lines && k.lines.length).map(k =>
-  `<div class="kankotri-block reveal"><h3>${esc(k.title)}</h3>${k.lines.map(l => p("", l)).join("")}</div>`
-).join("");
+const kankotriHtml = (DATA.kankotri || []).filter(k => (k.lines && k.lines.length) || (k.couples && k.couples.length)).map(k => {
+  const body = k.couples
+    ? `<div class="couple-grid">${k.couples.map(([a, b]) => `<div class="couple-row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("")}</div>`
+    : k.lines.map(l => p("", l)).join("");
+  return `<div class="kankotri-block reveal"><h3>${esc(k.title)}</h3>${body}</div>`;
+}).join("");
 const blocks = [
   sec(W.story, p("patrika reveal", DATA.story)),
   sec(W.countdown, count + (when ? `<button class="btn line reveal" id="ics">${esc(W.calendar)}</button>` : "")),
@@ -577,7 +1106,26 @@ if ("IntersectionObserver" in window && !calm) {
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 }
 
-if (count) { const tick = () => { let s = Math.max(0, (when - Date.now()) / 1000 | 0); for (const [k, n] of [["days", 86400], ["hours", 3600], ["minutes", 60], ["seconds", 1]]) { $("c-" + k).textContent = s / n | 0; s %= n; } }; tick(); setInterval(tick, 1000); }
+if (count) {
+  let prevSec = -1;
+  const tick = () => {
+    let s = Math.max(0, (when - Date.now()) / 1000 | 0);
+    for (const [k, n] of [["days", 86400], ["hours", 3600], ["minutes", 60], ["seconds", 1]]) {
+      const val = s / n | 0;
+      const el = $("c-" + k);
+      el.textContent = val;
+      if (k === "seconds" && val !== prevSec) {
+        prevSec = val;
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+      }
+      s %= n;
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+}
 if (when) $("ics").onclick = () => {
   const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ""), t = s => String(s).replace(/([,;\\])/g, "\\$1");
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//invite//EN", "BEGIN:VEVENT", `UID:${z(when)}-wedding`, `DTSTAMP:${z(new Date())}`, ...(DATA.time ? [`DTSTART:${z(when)}`, `DTEND:${z(new Date(+when + 144e5))}`] : [`DTSTART;VALUE=DATE:${DATA.date.replace(/-/g, "")}`]), `SUMMARY:${t(A.name)} અને ${t(B.name)} લગ્ન`, `LOCATION:${t([V.name, V.address].filter(Boolean).join(", "))}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
