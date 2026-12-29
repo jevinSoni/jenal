@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ચિ. જેવીન અને ચિ. સોનલ — લગ્ન કંકોત્રી</title>
+<meta name="description" content="શુભ લગ્ન આમંત્રણ — ચિ. જેવીન અને ચિ. સોનલ (JEVIN &amp; Sonal), રવિવાર, 28 ફેબ્રુઆરી 2027">
+<meta property="og:title" content="ચિ. જેવીન અને ચિ. સોનલ — લગ્ન કંકોત્રી">
+<meta property="og:description" content="અમારા આંગણે માંગલ્યોત્સવની શુભ ઘડી — દ્વાર ખોલવા ઉપર સ્વાઈપ કરો">
+<meta property="og:image" content="https://res.cloudinary.com/fsvloqli/video/upload/so_7.2,c_fill,w_1200,h_630,f_jpg,q_80/v1798231831/haveli.jpg">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#f8ead6">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Marcellus&family=Noto+Serif+Gujarati:wght@400;600;700&family=Rasa:wght@400;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+:root{
+  --ivory:#fbf1e2;--rani:#8f1450;--wine:#4b1230;--gold:#a8742a;--gold-bright:#e8c16d;
+  --mari:#e98a15;--night:#2c1a2c;--cream:#fff0d9;
+  --w:min(100vw,calc(100lvh*.6));--t:min(var(--w),calc(100lvh*.47))
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#e9d3b8;overscroll-behavior-y:none}
+body{font:16px/1.6 "Noto Serif Gujarati",Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+
+/* Top hairline gold progress bar */
+.progress{position:fixed;top:0;left:50%;width:var(--w);height:3px;transform:translateX(-50%);z-index:8;background:rgba(168,116,42,.15);pointer-events:none}
+.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--rani));box-shadow:0 0 10px rgba(232,193,109,.7);transition:transform .18s linear}
+
+/* Side step dots during the film */
+.dots{position:fixed;right:max(10px,calc(50vw - var(--w)/2 + 10px));top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:8px;padding:8px 5px;border-radius:99px;background:rgba(255,246,230,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(168,116,42,.22);transition:opacity .45s ease,transform .45s ease}
+.dots.hide{opacity:0;pointer-events:none;transform:translateY(-50%) translateX(14px)}
+.dots button{width:7px;height:7px;border:0;border-radius:99px;padding:0;background:rgba(143,20,80,.28);cursor:pointer;transition:all .35s cubic-bezier(.22,1,.36,1)}
+.dots button.on{height:20px;background:linear-gradient(180deg,var(--gold),var(--rani));box-shadow:0 0 8px rgba(143,20,80,.35)}
+
+.stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.22)}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage canvas{pointer-events:none}
+
+.card{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7svh) 26px 0;text-align:center;visibility:hidden;will-change:transform,opacity}
+.card::before{content:"";position:absolute;inset:-6% -20% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,230,.9),rgba(255,246,230,.58) 55%,transparent)}
+.card.night{color:var(--cream)}.card.night::before{background:radial-gradient(closest-side,rgba(44,20,38,.66),transparent)}
+
+.names{font-family:"Rasa","Noto Serif Gujarati","Imperial Script",serif;font-weight:700;font-size:clamp(42px,calc(var(--t)*.15),78px);line-height:1.12;color:var(--rani);padding:.06em .1em;text-shadow:0 2px 14px rgba(168,116,42,.18)}
+.names.long{font-size:clamp(34px,calc(var(--t)*.12),62px)}
+.night .names{color:#ffd894;text-shadow:0 2px 18px rgba(255,216,148,.28)}
+.and{display:block;font:600 18px/1.4 "Noto Serif Gujarati",Marcellus,Georgia,serif;color:var(--gold)}
+.hi{font-family:"Noto Serif Gujarati","Tiro Devanagari Hindi",serif;font-weight:600;font-size:25px;line-height:1.5;color:var(--rani);text-shadow:0 1px 12px rgba(232,193,109,.35)}
+.big{font-size:clamp(18px,calc(var(--t)*.058),26px);line-height:1.35;text-wrap:balance;font-weight:600}
+.fn{font-family:"Rasa","Noto Serif Gujarati",serif;font-weight:700;font-size:clamp(36px,calc(var(--t)*.125),64px);line-height:1.15;color:var(--rani)}
+.night .fn{color:#ffd894;text-shadow:0 2px 16px rgba(255,216,148,.25)}
+.small{font-size:clamp(14px,calc(var(--t)*.04),17px);text-wrap:balance}
+.bless .big{font-size:clamp(17px,calc(var(--t)*.05),22px)}
+.bless p{max-width:300px;margin-inline:auto}.bless .gap{margin-top:8px}.gap{margin-top:12px}
+.two .fn{font-size:clamp(32px,calc(var(--t)*.1),50px)}
+
+/* Royal animated Swipe-Up Cue */
+.hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 11svh);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
+.chevrons{display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 2px 6px rgba(75,18,48,.35))}
+.chevrons svg{width:22px;height:13px;margin-top:-4px;opacity:0;animation:chevronUp 1.8s infinite cubic-bezier(.37,0,.63,1)}
+.chevrons svg:nth-child(1){animation-delay:.32s}
+.chevrons svg:nth-child(2){animation-delay:.16s}
+.chevrons svg:nth-child(3){animation-delay:0s}
+@keyframes chevronUp{
+  0%{opacity:0;transform:translateY(8px) scale(.9)}
+  45%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-9px) scale(1.04)}
+}
+.hint-pill{position:relative;display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:99px;background:rgba(255,246,230,.94);color:var(--rani);border:1px solid rgba(168,116,42,.48);box-shadow:0 8px 28px rgba(75,18,48,.22),0 0 0 0 rgba(232,193,109,.55);font-weight:600;font-size:15.5px;overflow:hidden;animation:pillGlow 2.4s infinite ease-in-out}
+.hint-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(232,193,109,.38) 50%,transparent 75%);transform:translateX(-120%);animation:shimmer 3s infinite ease-in-out}
+@keyframes shimmer{0%,45%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes pillGlow{
+  0%,100%{transform:translateY(0);box-shadow:0 8px 28px rgba(75,18,48,.22),0 0 0 0 rgba(232,193,109,.42)}
+  50%{transform:translateY(-4px);box-shadow:0 12px 32px rgba(75,18,48,.26),0 0 0 9px rgba(232,193,109,0)}
+}
+
+/* Luxury Loading Screen with Rotating Mandala Ring */
+.load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:16px;background:radial-gradient(circle at 50% 45%,#fff8ec,var(--ivory) 55%,#ecd6b8);transition:opacity .9s ease,visibility .9s ease}
+.load.done{opacity:0;visibility:hidden}
+.load-crest{position:relative;display:grid;place-items:center;width:186px;height:186px}
+.load-ring{position:absolute;inset:0;width:100%;height:100%;animation:slowSpin 22s linear infinite;opacity:.75}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.load b{position:relative;font:400 68px/1 "Imperial Script",cursive;color:var(--rani);text-shadow:0 2px 14px rgba(168,116,42,.22);animation:softBeat 2.6s ease-in-out infinite}
+@keyframes softBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.load u{display:block;width:150px;height:2px;background:#e7d2b4;border-radius:99px;overflow:hidden;text-decoration:none}
+.load s{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--rani));transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+
+.song{position:fixed;z-index:5;right:max(16px,calc(50vw - var(--w)/2 + 16px));bottom:calc(env(safe-area-inset-bottom) + 18px);width:48px;height:48px;border:1px solid rgba(168,116,42,.4);border-radius:50%;background:rgba(255,246,230,.93);color:var(--rani);font-size:20px;box-shadow:0 4px 18px rgba(75,18,48,.25);cursor:pointer}
+
+.sheet{position:relative;z-index:2;width:var(--w);margin:0 auto;text-align:center}
+.arch{display:block;width:100%;margin-bottom:-1px}
+.paper{background:var(--ivory);padding:8px 22px 72px;position:relative}
+.paper section{padding:38px 0 8px}
+h2{font:700 clamp(32px,calc(var(--w)*.095),46px)/1.2 "Rasa","Noto Serif Gujarati",serif;color:var(--rani);margin-bottom:14px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px auto 16px;color:var(--gold);font-size:13px;opacity:.85}
+.orn::before,.orn::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.toran{display:block;width:100%;height:46px;margin:30px 0 0}.paper .toran{width:calc(100% + 44px);margin-inline:-22px}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.count div{padding:12px 4px;border:1px solid rgba(168,116,42,.24);border-radius:14px;background:linear-gradient(180deg,#fffaf1,#f9ebd4)}
+.count b{display:block;font-weight:700;font-size:clamp(30px,calc(var(--w)*.09),46px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--rani)}
+.count span{font-size:13px;color:var(--gold)}
+
+.list{text-align:left;display:grid;gap:16px}
+.list li{list-style:none;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:12px;border-radius:14px;background:#fffaf1;border:1px solid rgba(168,116,42,.2);box-shadow:0 6px 20px rgba(75,18,48,.05)}
+.list time{background:linear-gradient(180deg,var(--rani),#6e0f3d);color:#fff6e6;border-radius:32px 32px 10px 10px;text-align:center;padding:12px 4px 8px;line-height:1.15;font-size:13px;box-shadow:0 4px 12px rgba(143,20,80,.22)}
+.list time b{display:block;font-weight:700;font-size:24px}
+.list h3{font-weight:700;font-size:20px;line-height:1.3;color:var(--rani)}
+ul{padding:0}
+
+/* Ornate corner-accented Kankotri & Venue cards */
+.kankotri-block,.venue-card{position:relative;margin:18px 0 0;padding:18px 16px;border:1px solid #e0c193;border-radius:16px;background:linear-gradient(180deg,#fffdf8,#fff6e8);box-shadow:0 10px 26px rgba(75,18,48,.06)}
+.kankotri-block::before,.kankotri-block::after,.venue-card::before,.venue-card::after{content:"";position:absolute;width:12px;height:12px;border:1.5px solid var(--gold);opacity:.65;pointer-events:none}
+.kankotri-block::before,.venue-card::before{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:4px 0 0 0}
+.kankotri-block::after,.venue-card::after{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 4px 0}
+.kankotri-block h3{font:700 18px/1.35 "Noto Serif Gujarati",serif;color:var(--rani);margin-bottom:8px}
+.kankotri-block p{font-size:14.5px;line-height:1.7;color:var(--wine)}
+.venue-card .v-tag{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:6px}
+.patrika{font-size:15px;line-height:1.85;color:var(--wine);text-align:center;text-wrap:balance;padding:18px 14px;border-radius:16px;background:linear-gradient(180deg,#fffdf8,#fff6e8);border:1px solid rgba(168,116,42,.28);box-shadow:0 8px 24px rgba(75,18,48,.05)}
+
+/* Scroll-reveal utility for Kankotri sheet */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+.photos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding-inline:22px;scrollbar-width:none}
+.photos img{flex:0 0 74%;aspect-ratio:3/4.3;object-fit:cover;border-radius:999px 999px 14px 14px;scroll-snap-align:center}
+.photos img:only-child{margin-inline:auto}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;margin:14px 4px 0;border:0;border-radius:99px;background:linear-gradient(135deg,var(--rani),#6e0f3d);color:#fff6e6;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(143,20,80,.24);transition:transform .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,232,175,.3) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 4.2s infinite ease-in-out}
+.btn.line{background:none;color:var(--rani);box-shadow:inset 0 0 0 1.5px var(--rani)}
+.btn.line::after{display:none}
+.btn:focus-visible,.song:focus-visible,input:focus-visible,select:focus-visible,.dots button:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+
+form{display:grid;gap:12px;text-align:left}
+label{display:grid;gap:4px;font-size:16px}
+input,select{width:100%;min-height:52px;padding:10px 16px;font:inherit;color:inherit;background:#fffaf1;border:1px solid #d9bd94;border-radius:14px;appearance:none}
+form .btn{margin:6px 0 0}
+
+.end{background:radial-gradient(circle at 50% 0%,#a61c5f,var(--rani) 60%,#5c0d33);color:#ffe9cf;padding:60px 24px calc(env(safe-area-inset-bottom) + 78px)}
+.end .names,.end .and{color:#ffd894}
+.end p{text-wrap:balance}
+
+@media(prefers-reduced-motion:reduce){
+  .chevrons svg,.hint-pill,.hint-pill::after,.load-ring,.load b,.btn::after{animation:none!important}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="load" id="load">
+  <div class="load-crest">
+    <svg class="load-ring" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#a8742a" stroke-width="1" stroke-dasharray="3 5"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#8f1450" stroke-width=".8" opacity=".45"/>
+      <g fill="#a8742a" opacity=".7">
+        <circle cx="100" cy="12" r="3"/><circle cx="188" cy="100" r="3"/><circle cx="100" cy="188" r="3"/><circle cx="12" cy="100" r="3"/>
+        <circle cx="162" cy="38" r="2"/><circle cx="162" cy="162" r="2"/><circle cx="38" cy="162" r="2"/><circle cx="38" cy="38" r="2"/>
+      </g>
+      <path d="M100 18 L105 28 L100 34 L95 28 Z M182 100 L172 105 L166 100 L172 95 Z M100 182 L95 172 L100 166 L105 172 Z M18 100 L28 95 L34 100 L28 105 Z" fill="#8f1450" opacity=".35"/>
+    </svg>
+    <b id="mono"></b>
+  </div>
+  <u><s id="bar"></s></u>
+</div>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<nav class="dots" id="dots" aria-label="Scene navigation"></nav>
+<div class="stage" id="stage"><video id="film" muted playsinline preload="auto" aria-hidden="true"></video><canvas id="petals" aria-hidden="true"></canvas></div>
+<div id="track"></div>
+<main class="sheet" id="sheet"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>
+/* ============ EDIT ONLY THIS BLOCK. Empty "" or [] = that part disappears. ============ */
+const DATA = {
+  video: "https://res.cloudinary.com/fsvloqli/video/upload/fl_original/v1798231831/haveli.mp4", // online already, keep this address
+  first:  { name: "ચિ. જેવીન", family: "BCA-MCA • અ.સૌ. હેમાલીબેન તથા શ્રી ઘનશ્યામભાઈ (રાજુભાઈ) ધોળકિયા ના સુપુત્ર" },
+  second: { name: "ચિ. સોનલ", family: "BCA-MCA • અ.સૌ. ઉષાબેન તથા શ્રી કમલેશભાઈ વડનગરા ની સુપુત્રી" },
+  shloka: "॥ શ્રી ગણેશાય નમઃ ॥",
+  blessings: [
+    "ગૌ.વા. પાનાચંદ છગનલાલ ધોળકિયા",
+    "ગૌ.વા. મંજુલાબેન પાનાચંદ ધોળકિયા"
+  ],
+  invite: "શ્રીનાથજી બાવાની અસીમ કૃપાથી તથા સર્વે વડીલોના આર્શિવાદથી અમ આંગણે માંગલ્યોત્સવની શુભ ઘડી આવી છે.",
+  date: "2027-02-28", time: "", utcOffset: "+05:30",
+  weddingTitle: "“લગ્નોત્સવ”", weddingNote: "રવિવાર, 28 ફેબ્રુઆરી 2027",
+  venue: {
+    name: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ",
+    address: "યુનિટ-2, આનંદનગર, રાજકોટ.",
+    maps: "https://maps.app.goo.gl/qTvZQSSBArQMWk6J8?g_st=ac"
+  },
+  extraVenues: [
+    {
+      label: "મંડપ મુહૂર્ત • રૂડા મામેરા • ભોજન સમારંભ",
+      name: "શ્યામ કુંવર વાડી (Shyam Kuvar Wadi)",
+      address: "રાજકોટ.",
+      maps: "https://maps.app.goo.gl/wH6kJCUCzaQXQqgH8?g_st=ac"
+    },
+    {
+      label: "રાસોત્સવ (દાંડિયા) • જાન પ્રસ્થાન • હસ્ત મેળાપ",
+      name: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ",
+      address: "યુનિટ-2, આનંદનગર, રાજકોટ.",
+      maps: "https://maps.app.goo.gl/qTvZQSSBArQMWk6J8?g_st=ac"
+    }
+  ],
+  // scene: "day" (haldi courtyard), "night" (sangeet terrace), "after" (mandap, after the wedding). Set manually for Gujarati names.
+  functions: [
+    { name: "મંડપ મુહૂર્ત",  date: "2027-02-27", time: "", place: "શ્યામ કુંવર વાડી, રાજકોટ", dress: "", scene: "day" },
+    { name: "રૂડા મામેરા",   date: "2027-02-27", time: "", place: "શ્યામ કુંવર વાડી, રાજકોટ", dress: "", scene: "day" },
+    { name: "ભોજન સમારંભ",  date: "2027-02-27", time: "", place: "શ્યામ કુંવર વાડી, રાજકોટ", dress: "", scene: "day" },
+    { name: "રાસોત્સવ",     date: "2027-02-27", time: "", place: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ, યુનિટ-2, આનંદનગર, રાજકોટ", dress: "", scene: "night" },
+    { name: "જાન પ્રસ્થાન",  date: "2027-02-28", time: "", place: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ, યુનિટ-2, આનંદનગર, રાજકોટ", dress: "", scene: "after" },
+    { name: "હસ્ત મેળાપ",    date: "2027-02-28", time: "", place: "R.M.C. હોલ, રણછોડદાસ બાપુ કોમ્યુનિટી હોલ, યુનિટ-2, આનંદનગર, રાજકોટ", dress: "", scene: "after" }
+  ],
+  story: "સ્નેહીશ્રી,\nઅત્યંત હર્ષ ઉમંગ સહ જણાવવાનું કે શ્રીનાથજી બાવાની અસીમ કૃપાથી તથા સર્વે વડીલોના આર્શિવાદથી અમ આંગણે માંગલ્યોત્સવની શુભ ઘડી આવી છે. રાજકોટ નિવાસી ગૌ.વા. પાનાચંદ છગનલાલ ધોળકિયા તથા ગૌ.વા. મંજુલાબેન પાનાચંદ ધોળકિયા ના સુપૌત્ર અને અ.સૌ. હેમાલીબેન તથા શ્રી ઘનશ્યામભાઈ (રાજુભાઈ) ધોળકિયા ના સુપુત્ર ચિ. જેવીન (BCA-MCA) ના શુભ લગ્ન રાજકોટ નિવાસી ગૌ.વા. તુલસીદાસ વડનગરા તથા ગૌ.વા. લાભુબેન તુલસીદાસ વડનગરા ની સુપૌત્રી અને અ.સૌ. ઉષાબેન તથા શ્રી કમલેશભાઈ વડનગરા ની સુપુત્રી ચિ. સોનલ (BCA-MCA) સાથે તા. 28/2/2027, રવિવાર ના શુભ દિવસે નિરધારેલ છે. તો આ નવયુગલ દંપતિને આર્શિવાદ અને અમારા આનંદમાં સહભાગી બનવા અમે આપને ભાવભર્યું નિમંત્રણ પાઠવીએ છીએ.",
+  photos: [],
+  notes: [],
+  rsvp: { whatsapp: "", by: "" },
+  music: "",
+  // Traditional Kankotri sections (titles from red-ink Kankotri, names from notebook pages)
+  kankotri: [
+    {
+      title: "◆ દિવ્ય આશિષ ◆",
+      lines: [
+        "ગૌ.વા. પાનાચંદભાઈ છગનભાઈ ધોળકિયા",
+        "ગં.સ્વ. મંજુલાબેન પાનાચંદભાઈ ધોળકિયા"
+      ]
+    },
+    {
+      title: "◆ નિમંત્રક ◆",
+      lines: [
+        "અ.સૌ. હેમાલીબેન રાજુભાઈ ધોળકિયા",
+        "શ્રી ઘનશ્યામભાઈ (રાજુભાઈ) પાનાચંદભાઈ ધોળકિયા",
+        "શ્રી જેવીનભાઈ ઘનશ્યામભાઈ ધોળકિયા",
+        "ચિ. યસ્વી ઘનશ્યામભાઈ ધોળકિયા"
+      ]
+    },
+    {
+      title: "◆ લી. સ્નેહાધીન ◆",
+      lines: [
+        "અ.સૌ. ધર્મિષ્ઠાબેન કમલેશભાઈ ધોળકિયા",
+        "અ.સૌ. સંગીતાબેન મયુરભાઈ ધોળકિયા",
+        "અ.સૌ. કિરણબેન કૌશીકભાઈ ધોળકિયા"
+      ]
+    },
+    {
+      title: "◆ આપના આગમનના અભિલાષી ◆",
+      lines: [
+        "અ.સૌ. ભારતીબેન હસમુખરાય રાજપરા",
+        "અ.સૌ. અનીલાબેન રાજેશકુમાર ઝીંઝુવાડીયા",
+        "અ.સૌ. પુજાબેન જયભાઈ ધોળકિયા",
+        "શ્રી સિદ્ધાર્થ કમલેશભાઈ ધોળકિયા",
+        "શ્રી શ્યામ કૌશીકભાઈ ધોળકિયા"
+      ]
+    },
+    {
+      title: "◆ રૂડા મામેરા શોભાવશે ◆",
+      lines: [
+        "અ.સૌ. રમીલાબેન મહેશભાઈ માંડલિયા",
+        "અ.સૌ. વર્ષાબેન ચંદ્રકાંતભાઈ માંડલિયા",
+        "ઈશ્વરલાલભાઈ માંડલિયા (પરિવાર)"
+      ]
+    },
+    {
+      title: "◆ અવસરનું આંગણું ◆",
+      lines: [
+        "“શ્રી ધારેશ્વરી કૃપા”,",
+        "કેવડાવાડી - ૨, કેવડાવાડી મેન રોડ,",
+        "રાજકોટ."
+      ]
+    }
+  ],
+  closing: "॥ સ્વાગતોત્સુક ॥ — ધોળકિયા પરિવાર", hashtag: "",
+  words: {
+    and: "ના શુભ લગ્ન", blessings: "◆ દિવ્ય આશિષ ◆", open: "દ્વાર ખોલવા ઉપર સ્વાઈપ કરો", countdown: "શુભ મુહૂર્તને બાકી",
+    days: "દિવસ", hours: "કલાક", minutes: "મિનિટ", seconds: "સેકન્ડ", functions: "મંગલમય અવસરો", dress: "પહેરવેશ",
+    story: "“લગ્નોત્સવ”", photos: "યાદગાર પળો", venue: "લગ્ન સ્થળ", directions: "નકશો જુઓ", calendar: "કેલેન્ડરમાં ઉમેરો",
+    notes: "ખાસ નોંધ", rsvp: "આપ પધારશો ને?", rsvpBy: "કૃપા કરીને આ તારીખ સુધી જણાવો",
+    yourName: "આપનું નામ", answer: "આપનો જવાબ", guests: "કેટલા સભ્યો", yes: "હા, અમે જરૂર આવીશું", no: "ક્ષમા કરશો, આવી શકીશું નહીં",
+    send: "WhatsApp પર મોકલો", locale: "gu-IN", familyTitle: "નિમંત્રક તથા પરિવાર"
+  }
+};
+/* ============ ENGINE. Precision single-step choreography + royal animations. ============ */
+{
+const $ = id => document.getElementById(id), W = DATA.words;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const p = (cls, s) => s ? `<p class="${cls}">${esc(s).replace(/\n/g, "<br>")}</p>` : "";
+const day = (d, o) => new Date(d + "T12:00:00").toLocaleDateString(W.locale, o);
+const longDay = d => d ? day(d, { weekday: "long", day: "numeric", month: "long" }) : "";
+const clock = t => t ? new Date("2000-01-01T" + t).toLocaleTimeString(W.locale, { hour: "numeric", minute: "2-digit" }) : "";
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const A = DATA.first, B = DATA.second, both = `${A.name} ${W.and} ${B.name}`;
+const order = f => (f.date || "9999") + (f.time || "");
+DATA.functions.sort((a, b) => order(a).localeCompare(order(b)));
+const nameCls = Math.max(A.name.length, B.name.length) > 9 ? "names long" : "names";
+const names = `<div class="${nameCls} write">${esc(A.name)}</div><span class="and">${esc(W.and)}</span><div class="${nameCls} write">${esc(B.name)}</div>`;
+document.title = `${A.name} અને ${B.name}, લગ્ન કંકોત્રી`;
+$("mono").textContent = "Jenal";
+
+/* 1. cards: every scene of the film has a resting place [from, to] in seconds */
+const sceneOf = f => f.scene || (/reception|after ?party|vidaa?i|griha/i.test(f.name) ? "after"
+  : /haldi|meh[ea]?n?di|pu?o?ja|poojan|tilak|chaak|mayra|bhaat|mandap|ganesh/i.test(f.name) || (f.time && f.time < "17:00") ? "day" : "night");
+const fnHtml = (f, n) => `<div class="fn write">${esc(f.name)}</div>` + p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", ")) + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
+const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n = l.length > 4 ? 2 : 1, out = [];
+  for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
+const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
+const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
+const couple = (blessed ? "" : p("small", DATA.invite)) + names + (A.family || B.family ? `<div class="gap"></div>` + p("small", A.family) + p("small", B.family) : "");
+const wedding = `<div class="fn write">${esc(DATA.weddingTitle)}</div>` + p("big", longDay(DATA.date)) + p("small", DATA.weddingNote || clock(DATA.time)) + p("small gap", DATA.venue.name);
+const SCENES = [
+  { at: [0, .25],       cards: [""] },
+  { at: [3.65, 3.95],   cards: [p("hi", DATA.shloka) + ""] },
+  { at: [6.9, 7.2],    cards: [blessed && `<div class="bless">${blessed}${p("small gap", DATA.invite)}</div>`, couple].filter(Boolean) },
+  { at: [10.17, 10.75], cards: D.list, two: D.two },
+  { at: [13.96, 15.3],  cards: N.list, two: N.two, night: 1 },
+  { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
+];
+
+const stage = $("stage"), film = { t: 0 }, HOLD = 78, PACE = 46;
+gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
+const tl = gsap.timeline({ defaults: { ease: "none" } });
+let y = 0, last = 0; const rawStops = [0];
+
+const chevSvg = `<svg viewBox="0 0 24 14" fill="none" stroke="#8f1450" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L12 3L21 11"/></svg>`;
+stage.insertAdjacentHTML("beforeend",
+  `<div class="hint" id="hint" role="button" tabindex="0" aria-label="${esc(W.open)}">
+    <div class="chevrons">${chevSvg}${chevSvg}${chevSvg}</div>
+    <span class="hint-pill">${esc(W.open)}</span>
+  </div>`
+);
+tl.to("#hint", { autoAlpha: 0, y: -18, duration: 12 }, 2);
+
+SCENES.forEach((s, i) => {
+  const go = (s.at[0] - last) * PACE;
+  if (i) { tl.to(film, { t: s.at[0], duration: go }, y); y += go; }
+  last = s.at[0];
+  const hold = i ? s.cards.length * HOLD : 18;
+  if (s.cards.length) { tl.to(film, { t: s.at[1], duration: hold }, y); last = s.at[1]; }
+  if (i) s.cards.forEach((html, k) => {
+    const el = document.createElement("div"), at = y + k * HOLD, end = i === SCENES.length - 1 && k === s.cards.length - 1;
+    rawStops.push(at + 30);
+    el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : ""); el.innerHTML = html; stage.append(el);
+    tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
+    const kids = [...el.children];
+    tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
+    el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: 22, ease: "power1.inOut" }, at - 10 + j * 9));
+    if (!end) tl.to(el, { opacity: 0, y: -26, duration: 12 }, at + HOLD - 28).set(el, { visibility: "hidden" }, at + HOLD - 16);
+  });
+  y += hold;
+});
+
+const vh = () => stage.offsetHeight / 100;
+const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .25 });
+
+/* Precision Single-Step Scene Controller (NEVER skips multiple sections at once!) */
+const getStops = () => [...rawStops.map(s => Math.round(s * vh())), Math.round(y * vh())];
+let currentIdx = 0, isStepping = false, animId = 0, lockUntil = 0;
+
+const dotsEl = $("dots");
+rawStops.forEach((_, idx) => {
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", `Scene ${idx + 1}`);
+  if (idx === 0) b.className = "on";
+  b.onclick = () => jumpTo(idx);
+  dotsEl.append(b);
+});
+const dotButtons = [...dotsEl.querySelectorAll("button")];
+
+function syncUI() {
+  const maxY = y * vh();
+  const sy = scrollY;
+  const totalH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  $("prog").style.transform = `scaleX(${Math.min(1, Math.max(0, sy / totalH))})`;
+  dotsEl.classList.toggle("hide", sy > maxY - 12);
+  if (!isStepping) {
+    const stops = getStops();
+    let best = 0, dist = Infinity;
+    for (let i = 0; i < stops.length; i++) {
+      const d = Math.abs(sy - stops[i]);
+      if (d < dist) { dist = d; best = i; }
+    }
+    currentIdx = Math.min(best, rawStops.length - 1);
+  }
+  dotButtons.forEach((b, i) => b.classList.toggle("on", i === currentIdx));
+}
+addEventListener("scroll", syncUI, { passive: true });
+
+function smoothScrollTo(target, duration) {
+  cancelAnimationFrame(animId);
+  const start = scrollY, change = target - start;
+  const dur = duration ?? Math.round(Math.min(2200, Math.max(1350, Math.abs(change) * 1.15)));
+  if (Math.abs(change) < 2 || calm) {
+    scrollTo(0, target);
+    isStepping = false;
+    lockUntil = performance.now() + 180;
+    syncUI();
+    return;
+  }
+  isStepping = true;
+  const t0 = performance.now();
+  const ease = t => .5 - .5 * Math.cos(Math.PI * t); // velvet easeInOutSine
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    scrollTo(0, start + change * ease(p));
+    if (p < 1) animId = requestAnimationFrame(tick);
+    else {
+      scrollTo(0, target);
+      isStepping = false;
+      lockUntil = performance.now() + 180;
+      syncUI();
+    }
+  };
+  animId = requestAnimationFrame(tick);
+}
+
+function jumpTo(idx) {
+  const stops = getStops();
+  const clamped = Math.max(0, Math.min(stops.length - 1, idx));
+  currentIdx = Math.min(clamped, rawStops.length - 1);
+  dotButtons.forEach((b, i) => b.classList.toggle("on", i === currentIdx));
+  smoothScrollTo(stops[clamped]);
+}
+
+function stepScene(dir) {
+  const now = performance.now();
+  if (isStepping || now < lockUntil) return;
+  const stops = getStops();
+  const target = currentIdx + dir;
+  if (target < 0 || target >= stops.length) return;
+  jumpTo(target);
+}
+
+const inFilm = () => scrollY < Math.round(y * vh()) - 14;
+const hintEl = $("hint");
+hintEl.onclick = () => stepScene(1);
+hintEl.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stepScene(1); } };
+
+// Desktop trackpad / mouse wheel: strictly 1 scene per gesture
+let wheelAccum = 0, wheelTimer = 0;
+addEventListener("wheel", e => {
+  if (!inFilm()) {
+    // Allow stepping cleanly back into the last film card when scrolling up at top of sheet
+    if (scrollY <= Math.round(y * vh()) + 8 && e.deltaY < -18) {
+      e.preventDefault();
+      stepScene(-1);
+    }
+    return;
+  }
+  e.preventDefault();
+  wheelAccum += e.deltaY;
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => wheelAccum = 0, 120);
+  if (Math.abs(wheelAccum) >= 24) {
+    stepScene(wheelAccum > 0 ? 1 : -1);
+    wheelAccum = 0;
+  }
+}, { passive: false });
+
+// Mobile touch swipe: strictly 1 scene per swipe, zero accidental skipping!
+let touchY0 = 0, touchActive = false;
+addEventListener("touchstart", e => {
+  if (e.touches.length !== 1) return;
+  touchY0 = e.touches[0].clientY;
+  touchActive = inFilm();
+}, { passive: true });
+
+addEventListener("touchmove", e => {
+  if (!touchActive || e.touches.length !== 1) return;
+  if (Math.abs(e.touches[0].clientY - touchY0) > 6) e.preventDefault();
+}, { passive: false });
+
+addEventListener("touchend", e => {
+  if (!touchActive || !e.changedTouches.length) return;
+  const dy = touchY0 - e.changedTouches[0].clientY;
+  touchActive = false;
+  if (dy > 28) stepScene(1);       // Swipe UP → strictly next card
+  else if (dy < -28) stepScene(-1); // Swipe DOWN → strictly previous card
+}, { passive: true });
+
+// Keyboard arrows support
+addEventListener("keydown", e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+  if (!inFilm()) return;
+  if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); stepScene(1); }
+  else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); stepScene(-1); }
+});
+
+let wide = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); syncUI(); } });
+
+/* 2. film: loaded fully first, so every phone can jump to any frame */
+const v = $("film"); let ready = false, now = 0, gone = false;
+const open = () => { if (gone) return; gone = true; $("load").classList.add("done"); syncUI(); };
+const wake = async () => { ready = false; try { await Promise.race([v.play(), new Promise(r => setTimeout(r, 800))]); } catch {} v.pause(); v.currentTime = now + .001; ready = true; };
+v.addEventListener("loadedmetadata", () => setTimeout(open, 3500));
+v.addEventListener("loadeddata", () => wake().then(() => setTimeout(open, 250)), { once: true });
+v.addEventListener("loadedmetadata", () => setTimeout(() => ready || wake(), 1500), { once: true });
+v.addEventListener("error", open);
+addEventListener("touchend", wake, { once: true });
+(async () => {
+  try {
+    const r = await fetch(DATA.video); if (!r.ok) throw 0;
+    const total = +r.headers.get("content-length") || 8e6, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $("bar").style.transform = `scaleX(${Math.min(1, got / total)})`; }
+    v.src = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+  } catch { v.src = DATA.video; }
+  v.load(); setTimeout(open, 9000);
+})();
+
+/* 3. petals by day, golden sparks by night */
+const cv = $("petals"), g = cv.getContext("2d"); let cw, ch, vy = 0, sy = scrollY;
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cw = stage.clientWidth; ch = stage.clientHeight; cv.width = cw * d; cv.height = ch * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
+const bits = Array.from({ length: calm ? 0 : 20 }, () => ({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 7, a: Math.random() * 7, w: .4 + Math.random(), c: ["#d43a7c", "#f08fae", "#ee9a2c"][Math.random() * 3 | 0] }));
+function frame() {
+  requestAnimationFrame(frame); if (document.hidden) return;
+  now = calm ? film.t : now + (film.t - now) * .16;
+  if (ready && !v.seeking && Math.abs(v.currentTime - now) > .02) v.currentTime = now;
+  vy += ((scrollY - sy) * .02 - vy) * .1; sy = scrollY; g.clearRect(0, 0, cw, ch);
+  const dark = now > 12.6;
+  for (const b of bits) {
+    b.a += .012 * b.w; b.y += (dark ? -.0007 : .0011) * b.w - vy * .012; b.x += Math.sin(b.a) * .0009;
+    if (b.y > 1.05) b.y = -.05; if (b.y < -.05) b.y = 1.05;
+    g.save(); g.translate(b.x * cw, b.y * ch);
+    if (dark) { g.globalAlpha = .35 + .4 * Math.sin(b.a * 3); g.fillStyle = "#ffcf7a"; g.beginPath(); g.arc(0, 0, b.s * .2, 0, 7); g.fill(); }
+    else { g.rotate(b.a); g.scale(1, .45 + .4 * Math.sin(b.a * 1.7)); g.globalAlpha = .85; g.fillStyle = b.c; g.beginPath(); g.moveTo(0, -b.s); g.quadraticCurveTo(b.s, -b.s * .4, 0, b.s); g.quadraticCurveTo(-b.s, -b.s * .4, 0, -b.s); g.fill(); }
+    g.restore();
+  }
+}
+frame();
+
+/* 4. everything after the film */
+const toran = `<svg class="toran" viewBox="0 0 390 46" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: 53 }, (_, i) => { const u = i % 13 / 13, x = i * 7.5, yy = 6 + Math.sin(u * Math.PI) * 24; return `<circle cx="${x}" cy="${yy}" r="5" fill="${i % 3 ? "#ee9a2c" : "#f4b73f"}"/>` + (i % 13 ? "" : `<path d="M${x} 8q9 13 0 30q-9-17 0-30" fill="#5d7f43"/>`); }).join("")}</svg>`;
+const orn = `<div class="orn" aria-hidden="true">❖</div>`;
+const sec = (title, html) => html ? `<section>${title ? `<h2>${esc(title)}</h2>${orn}` : ""}${html}</section>` : "";
+const all = [...DATA.functions].sort((a, b) => order(a).localeCompare(order(b)));
+const list = all.length ? `<ul class="list">${all.map(f => `<li class="reveal">${f.date ? `<time datetime="${esc(f.date)}"><b>${day(f.date, { day: "numeric" })}</b>${day(f.date, { month: "short" })}</time>` : "<span></span>"}<div><h3>${esc(f.name)}</h3>${p("small", [f.date && day(f.date, { weekday: "long" }), clock(f.time)].filter(Boolean).join(", "))}${p("small", f.place)}${p("small", f.dress && `${W.dress}: ${f.dress}`)}</div></li>`).join("")}</ul>` : "";
+const when = DATA.date ? new Date(`${DATA.date}T${DATA.time || "12:00"}:00${DATA.utcOffset}`) : null, V = DATA.venue;
+const map = V.maps || (V.name || V.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([V.name, V.address].filter(Boolean).join(", ")) : "");
+const venuesHtml = (DATA.extraVenues && DATA.extraVenues.length)
+  ? DATA.extraVenues.map(v => `<div class="venue-card reveal">${p("v-tag", v.label)}${p("big", v.name)}${p("small", v.address)}${v.maps ? `<a class="btn" href="${esc(v.maps)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : ""}</div>`).join("")
+  : (map ? p("big", V.name) + p("", V.address) + `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : "");
+const count = when && when > Date.now() ? `<div class="count reveal">${["days", "hours", "minutes", "seconds"].map(k => `<div><b id="c-${k}">0</b><span>${esc(W[k])}</span></div>`).join("")}</div>` : "";
+const phone = String(DATA.rsvp.whatsapp || "").replace(/\D/g, "").replace(/^0+/, "").replace(/^(\d{10})$/, "91$1");
+const form = phone ? `<form id="rsvp" class="reveal"><label>${esc(W.yourName)}<input id="r-name" autocomplete="name" required></label><label>${esc(W.guests)}<select id="r-n">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join("")}</select></label><label>${esc(W.answer)}<select id="r-a"><option>${esc(W.yes)}</option><option>${esc(W.no)}</option></select></label><button class="btn">${esc(W.send)}</button></form>` : "";
+const kankotriHtml = (DATA.kankotri || []).filter(k => k.lines && k.lines.length).map(k =>
+  `<div class="kankotri-block reveal"><h3>${esc(k.title)}</h3>${k.lines.map(l => p("", l)).join("")}</div>`
+).join("");
+const blocks = [
+  sec(W.story, p("patrika reveal", DATA.story)),
+  sec(W.countdown, count + (when ? `<button class="btn line reveal" id="ics">${esc(W.calendar)}</button>` : "")),
+  sec(W.functions, list),
+  sec(W.venue, venuesHtml),
+  sec(W.familyTitle, kankotriHtml),
+  sec(W.photos, DATA.photos.length ? `<div class="photos reveal">${DATA.photos.map(s => `<img src="${esc(s)}" alt="${esc(both)}" loading="lazy">`).join("")}</div>` : ""),
+  sec(W.notes, DATA.notes.map(n => p("gap reveal", n)).join("")),
+  sec(W.rsvp, form && (DATA.rsvp.by ? p("gap reveal", `${W.rsvpBy} ${DATA.rsvp.by}`) : "") + form)
+].filter(Boolean);
+$("sheet").innerHTML = `<svg class="arch" viewBox="0 0 390 96" aria-hidden="true"><path d="M0 96V60q22 2 28-14q24 6 34-12q26 6 38-10q28 6 44-8q30 2 51-16q21 18 51 16q16 14 44 8q12 16 38 10q10 18 34 12q6 16 28 14v36z" fill="${blocks.length ? "#fbf1e2" : "#8f1450"}"/></svg>
+${blocks.length ? `<div class="paper">${blocks.join(toran)}</div>` : ""}
+<div class="end">${names}${p("gap", DATA.closing)}${p("gap", DATA.hashtag)}</div>`;
+
+// Subtle staggered reveal on Kankotri sheet cards
+if ("IntersectionObserver" in window && !calm) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min((i % 3) * 60, 140)}ms`;
+    io.observe(el);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
+
+if (count) { const tick = () => { let s = Math.max(0, (when - Date.now()) / 1000 | 0); for (const [k, n] of [["days", 86400], ["hours", 3600], ["minutes", 60], ["seconds", 1]]) { $("c-" + k).textContent = s / n | 0; s %= n; } }; tick(); setInterval(tick, 1000); }
+if (when) $("ics").onclick = () => {
+  const z = d => d.toISOString().replace(/[-:]|\.\d+/g, ""), t = s => String(s).replace(/([,;\\])/g, "\\$1");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//invite//EN", "BEGIN:VEVENT", `UID:${z(when)}-wedding`, `DTSTAMP:${z(new Date())}`, ...(DATA.time ? [`DTSTART:${z(when)}`, `DTEND:${z(new Date(+when + 144e5))}`] : [`DTSTART;VALUE=DATE:${DATA.date.replace(/-/g, "")}`]), `SUMMARY:${t(A.name)} અને ${t(B.name)} લગ્ન`, `LOCATION:${t([V.name, V.address].filter(Boolean).join(", "))}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "wedding.ics"; a.click();
+};
+if (form) $("rsvp").onsubmit = e => { e.preventDefault(); const yes = $("r-a").selectedIndex === 0;
+  location.href = `https://wa.me/${phone}?text=` + encodeURIComponent(`${both}\n${$("r-name").value}: ${$("r-a").value}` + (yes ? `\n${W.guests}: ${$("r-n").value}` : "")); };
+if (DATA.music) { const au = new Audio(DATA.music), b = document.createElement("button"); au.loop = true; b.className = "song"; b.textContent = "♪"; b.setAttribute("aria-label", "Play or pause music");
+  b.onclick = () => au.paused ? au.play().then(() => b.textContent = "❚❚") : (au.pause(), b.textContent = "♪"); document.body.append(b); }
+document.fonts?.ready.then(() => { ScrollTrigger.refresh(); syncUI(); });
+}
+</script>
+</body>
+</html>
